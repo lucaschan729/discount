@@ -3,19 +3,22 @@
   <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0f172a">
+  <meta name="theme-color" content="#0b1220">
   <title>保費優惠計算器</title>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root{--navy:#0f172a;--navy2:#1e293b;--gold:#d97706;--gold2:#f59e0b;--soft:#fffbeb;--line:#e2e8f0;--mut:#64748b;--bg:#eef2f7;--red:#dc2626}
     *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
     body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:var(--navy);-webkit-font-smoothing:antialiased}
-    header{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 0%,rgba(245,158,11,.28),transparent 45%),linear-gradient(135deg,#0b1222,#1e293b 60%,#2b3a52);color:#fff;padding:46px 20px 80px}
-    header::before{content:"";position:absolute;right:-80px;top:-90px;width:260px;height:260px;border-radius:50%;border:38px solid rgba(245,158,11,.14)}
-    header::after{content:"";position:absolute;left:-60px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.04)}
+    /* 頂部：深藍漸層＋右方細格線＋藍色柔光＋金色同心幼線 */
+    header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0b1220 0%,#101b33 55%,#172a4d 100%);color:#fff;padding:46px 20px 84px}
+    header::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 100%);mask-image:linear-gradient(100deg,transparent 30%,#000 100%)}
+    header::after{content:"";position:absolute;right:-140px;top:-200px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle,rgba(96,165,250,.22),rgba(96,165,250,.07) 45%,transparent 70%)}
+    header .deco{position:absolute;right:-170px;top:-190px;width:600px;height:600px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0,transparent 43px,rgba(252,211,77,.3) 43px,rgba(252,211,77,.3) 44px);-webkit-mask-image:radial-gradient(circle,#000 20%,transparent 70%);mask-image:radial-gradient(circle,#000 20%,transparent 70%)}
     .hd{max-width:1100px;margin:0 auto;position:relative;z-index:1}
-    .eyebrow{display:inline-block;font-size:11px;letter-spacing:3px;color:#fcd34d;border:1px solid rgba(245,158,11,.5);border-radius:999px;padding:4px 14px;margin-bottom:14px}
-    header h1{margin:0 0 10px;font-size:32px;letter-spacing:2px}
+    .eyebrow{display:inline-block;font-size:11px;letter-spacing:3px;color:#fcd34d;border:1px solid rgba(252,211,77,.45);border-radius:999px;padding:4px 14px;margin-bottom:14px}
+    header h1{margin:0 0 12px;font-size:32px;letter-spacing:2px}
+    header h1::after{content:"";display:block;width:56px;height:3px;border-radius:3px;margin-top:12px;background:linear-gradient(90deg,#fcd34d,#f59e0b)}
     header p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.8}
     main{max-width:1100px;margin:-48px auto 0;padding:0 16px 20px;position:relative;z-index:1}
     section{background:#fff;border-radius:20px;padding:24px;margin-bottom:20px;box-shadow:0 10px 30px rgba(15,23,42,.07);border:1px solid rgba(226,232,240,.8)}
@@ -164,6 +167,7 @@
   </head>
   <body>
   <header>
+    <div class="deco"></div>
     <div class="hd">
       <span class="eyebrow">PREMIUM OFFER CALCULATOR</span>
       <h1>保費優惠計算器</h1>
@@ -197,13 +201,14 @@
     <section>
       <details>
         <summary>⚙️ 優惠規則（每期更新）</summary>
-        <p style="font-size:13px;color:#64748b">修改或貼上新規則後按「套用」即時生效（只限本次開啟）。要永久更新，請更換 GitHub 同一資料夾內的 <b>rebate.json</b>（保費回贈）和 <b>prepay.json</b>（預繳優惠）。</p>
+        <p style="font-size:13px;color:#64748b">修改或貼上新規則後按「套用」即時生效（只限本次開啟）。要永久更新，請更換 GitHub 同一資料夾內的 <b>rebate.json</b>（保費回贈）、<b>prepay.json</b>（預繳優惠）和 <b>coupon.json</b>（電子保費現金券）。</p>
         <textarea id="rulesTxt" spellcheck="false"></textarea>
         <div class="bar" style="margin:0">
           <button class="btn sm" id="applyRules">套用</button>
           <button class="btn alt sm" id="resetRules">還原內置規則</button>
           <button class="btn alt sm" id="dlRebate">下載 rebate.json</button>
           <button class="btn alt sm" id="dlPrepay">下載 prepay.json</button>
+          <button class="btn alt sm" id="dlCoupon">下載 coupon.json</button>
           <input type="file" id="rulesFile" accept=".json" style="display:none">
           <button class="btn alt sm" id="upRules">匯入規則檔</button>
           <span id="rulesMsg" style="font-size:13px;color:#b45309"></span>
@@ -222,13 +227,22 @@
   const f2 = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const r2 = v => Math.round(v * 100) / 100;
   const fl = v => Math.floor(v + 1e-6);
+  // 金額輸入欄：輸入時自動加千位逗號（例如 100,000）
+  const MONEY = ['prem', 'levy', 'coupon'];
+  function fmtIn(s) {
+    s = String(s).replace(/[^\d.]/g, '');
+    const i = s.indexOf('.');
+    const a = (i < 0 ? s : s.slice(0, i)).replace(/^0+(?=\d)/, '');
+    const b = i < 0 ? '' : '.' + s.slice(i + 1).replace(/\./g, '');
+    return a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + b;
+  }
   const CUR_NAME = { 'US$': '美元', 'HK$': '港元' };
   const NUMS = '一二三四五六七八九十';
   const TH = ['保單年度', '原保費（包括保費徵費）', '優惠／回贈詳情', '扣減金額（整數）', '實繳保費'];
   const CH = ['方案', '產品', '保費金額', '總原保費', '總優惠', '實繳總額', '總優惠百分比'];
   const DISCLAIMER = '本文件只供參考，優惠以保險公司最新公佈的條款及細則和最終批核為準。';
 
-  // ---------- 內置優惠規則（後備；正常情況由 rebate.json 及 prepay.json 取代）----------
+  // ---------- 內置優惠規則（後備；正常情況由 rebate.json、prepay.json 及 coupon.json 取代）----------
   // tiers: [最低年度化保費(美元), 基本優惠]；unit: "%" 或 "m"(個月)
   // sched.mode: once=首個保單週年後一次過；equal=分 n 年平均；steps=按月數分年；upfront=投保時折扣
   const SAV = [[0,5],[10000,15],[30000,20],[50000,23],[100000,26],[200000,28],[1000000,30]];
@@ -246,6 +260,19 @@
     version: 'AIA 同心友您推廣活動（2026年第四季）',
     fx: { 'US$': 1, 'HK$': 7.5 },
     levy: { rate: 0.001, cap: { 'US$': 12.84, 'HK$': 100 } },
+    // 電子保費現金券：value = 每張面額；per = 每張所需年度化保費；only = 只適用的產品 id；
+    // cap = 每張保單扣減上限；spFactor = 一次性繳付保費的年度化比例（10%）；end = 規則有效期（過期會提示更新）
+    coupon: {
+      version: '2026 電子保費現金券',
+      end: '2026-12-31',
+      spFactor: 0.1,
+      cap: { 'US$': 2925, 'HK$': 22500 },
+      types: [
+        { name: '10,000港元券', value: { 'US$': 1250, 'HK$': 10000 }, per: { 'US$': 12500, 'HK$': 100000 } },
+        { name: '500港元券', value: { 'US$': 63, 'HK$': 500 }, per: { 'US$': 625, 'HK$': 5000 } },
+        { name: '200港元券', value: { 'US$': 25, 'HK$': 200 }, per: { 'US$': 250, 'HK$': 2000 }, only: ['medical'] }
+      ]
+    },
     // 預繳保費保證優惠息率：options 的 n = 預繳保費期；tiers = [最低年繳保費(美元), 保證年利率%]
     prepay: {
       version: '預繳保費保證優惠息率（2026年11月）',
@@ -285,7 +312,7 @@
   };
 
   let R = JSON.parse(JSON.stringify(DEFAULT_RULES));
-  let SRC = { rebate: '內置', prepay: '內置' };
+  let SRC = { rebate: '內置', prepay: '內置', coupon: '內置' };
   let cur = 'US$';
   let plans = [];
   const verTxt = () => (R.version || '') + (R.prepay && R.prepay.version ? '＋' + R.prepay.version : '');
@@ -321,6 +348,24 @@
     for (let k = 0; k < n; k++) { const I = B * rate / 100; a.push(I); B = B + I - P; }
     return a;
   }
+
+  // ---------- 電子保費現金券 ----------
+  const hasCoupon = () => !!(R.coupon && Array.isArray(R.coupon.types) && R.coupon.types.length);
+  // 計算最多可用的現金券。ap = 年度化保費
+  // 次序：按 types 的排列（面額由大至小）逐款扣減；每張券用掉 per 的年度化保費；總額不超過每張保單上限
+  function couponMax(p, ap) {
+    const cp = R.coupon, pid = getProd(p).id, cap = (cp.cap || {})[cur] || Infinity;
+    let rem = ap, amt = 0;
+    const n = cp.types.map(t => {
+      const v = (t.value || {})[cur], per = (t.per || {})[cur];
+      if (!(v > 0 && per > 0) || (t.only && !t.only.includes(pid))) return 0;
+      const q = Math.max(0, Math.min(fl(rem / per), fl((cap - amt) / v)));
+      rem -= q * per; amt += q * v;
+      return q;
+    });
+    return { n, amt };
+  }
+  const couponDesc = n => R.coupon.types.map((t, k) => n[k] ? t.name + '×' + n[k] : '').filter(Boolean).join('、');
 
   // ---------- 計算 ----------
   function calc(p) {
@@ -359,7 +404,18 @@
     const val = x => t.unit === 'm' ? P / 12 * x : P * x / 100;
     const s = t.sched || { mode: 'once' };
 
-    const couponAmt = add(1, '電子保費現金券', num(p.coupon));
+    // 電子保費現金券：金額欄留空 = 自動按最多可用的現金券計算；有填（包括 0）= 以手動金額為準
+    // 年度化保費：年繳 = 保費；一次性繳付 =（保費 − 首年保費折扣）× 10%
+    const up = s.mode === 'upfront', cManual = String(p.coupon).trim() !== '', hasC = hasCoupon();
+    let cInfo = null;
+    if (hasC && !cManual && P > 0 && !useX) {
+      const ap = up ? (P - val(total) - P * num(p.oPct) / 100) * (R.coupon.spFactor || 0.1) : P;
+      cInfo = { ap, max: couponMax(p, ap) };
+    }
+    const couponTag = cInfo && cInfo.max.amt ? couponDesc(cInfo.max.n) : '現金券';
+    const couponAmt = add(1, '電子保費現金券' + (cInfo && cInfo.max.amt ? '（' + couponTag + '）' : ''),
+      cManual ? num(p.coupon) : cInfo ? cInfo.max.amt : 0, '電子保費現金券');
+
     let rb = 0;
     if (s.mode === 'upfront') rb += add(1, '保費折扣（' + total + '%）', val(total));
     else if (s.mode === 'once') {
@@ -425,6 +481,14 @@
     }
 
     const hints = [], warns = [];
+    if (cInfo) {
+      const mx = cInfo.max, head = '🎟️ 年度化保費 ' + cur + f0(cInfo.ap) + '，';
+      if (mx.amt > 0) hints.push(head + '已按最多可用的現金券計算：' + couponDesc(mx.n) + '（共 ' + cur + f0(mx.amt) + '）。如客戶的現金券不足，請在「電子保費現金券金額」填上實際金額（沒有則填 0）。');
+      else hints.push(head + '未達使用電子保費現金券的最低要求。');
+      if (mx.amt > 0 && R.coupon.end && isPast(R.coupon.end)) warns.push('電子保費現金券規則的有效期已於 ' + R.coupon.end + ' 結束，請更新 coupon.json。');
+    } else if (hasC && useX && !cManual && P > 0) {
+      hints.push('🎟️ 已選「同時繳付定期保費及額外保費」：年度化保費＝首年定期保費＋額外保費×10%，未能自動計算，請手動輸入現金券金額。');
+    }
     if (P > 0) {
       if (ti < 0) hints.push('未達最低保費要求（' + cur + f0(t.tiers[0][0] * fx) + '），沒有基本回贈優惠。');
       else if (ti < t.tiers.length - 1) {
@@ -445,7 +509,7 @@
     const pctTxt = P ? (totDed / P * 100).toFixed(2) + '%' : '—';
 
     return { prod, t, P, levy, unit, base, ext, total, years, lifelong, rows, disp, totOrig, totDed, totNet: totOrig - totDed,
-      baseAmt, extAmt, otherAmt, couponAmt, oP, pctTxt, upfrontMode: s.mode === 'upfront', hints, warns, period, pre, summary: lines.join('\n') };
+      baseAmt, extAmt, otherAmt, couponAmt, couponTag, oP, pctTxt, upfrontMode: s.mode === 'upfront', hints, warns, period, pre, summary: lines.join('\n') };
   }
 
   // 每年實繳保費表格的資料（畫面、複製及 PDF 共用）
@@ -469,7 +533,7 @@
       ['配搭指定產品額外優惠', c.ext + c.unit, c.extAmt],
       [oName, c.oP + '%', c.otherAmt]
     ];
-    if (c.couponAmt) a.push(['電子保費現金券', '現金券', c.couponAmt]);
+    if (c.couponAmt) a.push(['電子保費現金券', c.couponTag, c.couponAmt]);
     if (c.pre) a.push(['預繳優惠利息', '預繳' + c.pre.n + '年・年利率 ' + c.pre.rate + '%', c.pre.tot]);
     a.push(['總優惠金額', c.pctTxt, c.totDed, true]);
     return a;
@@ -491,7 +555,8 @@
       '<button class="btn alt sm" data-act="copy" data-i="' + i + '">複製方案</button><button class="btn alt sm" data-act="del" data-i="' + i + '">刪除</button></div><div class="grid">';
     h += '<div><label>產品</label><select data-i="' + i + '" data-k="pid">' + R.products.map(x => '<option value="' + esc(x.id) + '"' + (x.id === prod.id ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></div>';
     h += '<div><label>保費繳付期</label><select data-i="' + i + '" data-k="ti">' + prod.terms.map((x, j) => '<option value="' + j + '"' + (x === t ? ' selected' : '') + '>' + esc(x.term) + '</option>').join('') + '</select></div>';
-    h += f('保費金額', 'prem') + f('每年保費徵費', 'levy', '自動計算') + f('電子保費現金券金額', 'coupon', '0');
+    // 電子保費現金券金額：留空 = 自動按最多可用計算；填數字（包括 0）= 以手動金額為準
+    h += f('保費金額', 'prem') + f('每年保費徵費', 'levy', '自動計算') + f('電子保費現金券金額', 'coupon', hasCoupon() ? '自動計算（最多可用）' : '0');
     h += '<div><label>其他優惠名稱</label><input type="text" data-i="' + i + '" data-k="oName" value="' + esc(p.oName) + '"></div>' + f('其他優惠（佔保費 %）', 'oPct', '0');
     if (p.prepay && canPre) {
       const sel = prepayOpt(p);
@@ -513,7 +578,7 @@
     let h = '';
     c.warns.forEach(w => { h += '<div class="warn">' + w + '</div>'; });
     if (c.period) h += '<div class="tip">' + c.period + '</div>';
-    c.hints.forEach(x => { h += '<div class="tip">' + x + '</div>'; });
+    c.hints.forEach(x => { h += '<div class="tip">' + esc(x) + '</div>'; });
 
     h += '<div class="cards">' +
       '<div class="card hi"><small>總優惠金額</small><b>' + cur + f0(c.totDed) + '</b></div>' +
@@ -599,7 +664,8 @@
 
   function renderHead() {
     $('ver').innerHTML = '保費回贈：' + esc(R.version || '未命名') + '（' + esc(SRC.rebate) + '）<br>預繳優惠：' +
-      (R.prepay ? esc(R.prepay.version || '未命名') + '（' + esc(SRC.prepay) + '）' : '沒有');
+      (R.prepay ? esc(R.prepay.version || '未命名') + '（' + esc(SRC.prepay) + '）' : '沒有') +
+      '<br>現金券：' + (hasCoupon() ? esc(R.coupon.version || '未命名') + '（' + esc(SRC.coupon) + '）' : '沒有（需手動輸入金額）');
     const keys = Object.keys(R.fx || { 'US$': 1 });
     if (!keys.includes(cur)) cur = keys[0];
     $('cur').innerHTML = keys.map(k => '<option' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>').join('');
@@ -649,6 +715,18 @@
     const t = ev.target, k = t.dataset.k;
     if (!k || t.type === 'checkbox' || t.tagName === 'SELECT') return;
     const i = +t.dataset.i;
+    // 金額欄：即時加千位逗號，並保持游標位置
+    if (MONEY.includes(k)) {
+      const pos = t.selectionStart == null ? t.value.length : t.selectionStart;
+      const n = t.value.slice(0, pos).replace(/[^\d.]/g, '').length;
+      const v = fmtIn(t.value);
+      if (v !== t.value) {
+        t.value = v;
+        let c = 0, j = 0;
+        while (j < v.length && c < n) { if (/[\d.]/.test(v[j])) c++; j++; }
+        try { t.setSelectionRange(j, j); } catch (e) {}
+      }
+    }
     plans[i][k] = t.value; renderRes(i); renderCmp();
     if (k === 'name') renderNav();
   });
@@ -700,6 +778,8 @@
       throw new Error('規則格式不正確');
     if (obj.prepay && (!Array.isArray(obj.prepay.options) || obj.prepay.options.some(o => !o.n || !Array.isArray(o.tiers) || !o.tiers.length)))
       throw new Error('預繳規則格式不正確');
+    if (obj.coupon && (!Array.isArray(obj.coupon.types) || obj.coupon.types.some(x => !x || !x.name || !x.value || !x.per)))
+      throw new Error('現金券規則格式不正確');
     if (!obj.fx) obj.fx = { 'US$': 1 };
     if (!obj.levy) obj.levy = { rate: 0, cap: {} };
     if (!obj.levy.cap) obj.levy.cap = {};
@@ -708,17 +788,20 @@
     renderHead(); renderPlans();
     $('rulesMsg').textContent = msg || '';
   }
-  // 分辨規則檔類型：預繳優惠檔最外層有 options（它的 products 只是適用產品清單）；保費回贈檔最外層有 products 而沒有 options
-  const isPrepayFile = j => !!j && Array.isArray(j.options);
-  const isRebateFile = j => !!j && !Array.isArray(j.options) && Array.isArray(j.products);
-  // 把保費回贈檔或預繳優惠檔合併到現有規則
+  // 分辨規則檔類型：現金券檔最外層有 types；預繳優惠檔最外層有 options；保費回贈檔最外層有 products 而沒有 options
+  const isCouponFile = j => !!j && Array.isArray(j.types);
+  const isPrepayFile = j => !!j && !isCouponFile(j) && Array.isArray(j.options);
+  const isRebateFile = j => !!j && !isCouponFile(j) && !Array.isArray(j.options) && Array.isArray(j.products);
+  // 把保費回贈檔、預繳優惠檔或現金券檔合併到現有規則
   function mergeRules(base, j) {
     const o = JSON.parse(JSON.stringify(base));
-    if (isPrepayFile(j)) o.prepay = j;
+    if (isCouponFile(j)) o.coupon = j;
+    else if (isPrepayFile(j)) o.prepay = j;
     else if (isRebateFile(j)) {
       o.version = j.version; o.fx = j.fx; o.levy = j.levy; o.products = j.products;
       if (j.prepay) o.prepay = j.prepay;
-    } else throw new Error('不是保費回贈或預繳優惠的規則檔');
+      if (j.coupon) o.coupon = j.coupon;
+    } else throw new Error('不是保費回贈、預繳優惠或現金券的規則檔');
     return o;
   }
   function dlJson(name, obj) {
@@ -727,10 +810,10 @@
     a.download = name; a.click();
   }
   $('applyRules').addEventListener('click', () => {
-    try { setRules(JSON.parse($('rulesTxt').value), '已套用。'); SRC = { rebate: '手動套用', prepay: '手動套用' }; renderHead(); }
+    try { setRules(JSON.parse($('rulesTxt').value), '已套用。'); SRC = { rebate: '手動套用', prepay: '手動套用', coupon: '手動套用' }; renderHead(); }
     catch (e) { $('rulesMsg').textContent = '套用失敗：' + e.message; }
   });
-  $('resetRules').addEventListener('click', () => { SRC = { rebate: '內置', prepay: '內置' }; setRules(JSON.parse(JSON.stringify(DEFAULT_RULES)), '已還原內置規則。'); });
+  $('resetRules').addEventListener('click', () => { SRC = { rebate: '內置', prepay: '內置', coupon: '內置' }; setRules(JSON.parse(JSON.stringify(DEFAULT_RULES)), '已還原內置規則。'); });
   $('dlRebate').addEventListener('click', () => {
     try { const o = JSON.parse($('rulesTxt').value); dlJson('rebate.json', { version: o.version, fx: o.fx, levy: o.levy, products: o.products }); }
     catch (e) { $('rulesMsg').textContent = '下載失敗：' + e.message; }
@@ -742,6 +825,13 @@
       dlJson('prepay.json', o.prepay);
     } catch (e) { $('rulesMsg').textContent = '下載失敗：' + e.message; }
   });
+  $('dlCoupon').addEventListener('click', () => {
+    try {
+      const o = JSON.parse($('rulesTxt').value);
+      if (!o.coupon) { $('rulesMsg').textContent = '目前沒有現金券規則。'; return; }
+      dlJson('coupon.json', o.coupon);
+    } catch (e) { $('rulesMsg').textContent = '下載失敗：' + e.message; }
+  });
   $('upRules').addEventListener('click', () => $('rulesFile').click());
   $('rulesFile').addEventListener('change', async ev => {
     const f = ev.target.files[0]; if (!f) return;
@@ -750,6 +840,7 @@
       setRules(mergeRules(R, j), '已匯入 ' + f.name + '。');
       if (isRebateFile(j)) SRC.rebate = f.name;
       if (isPrepayFile(j) || (isRebateFile(j) && j.prepay)) SRC.prepay = f.name;
+      if (isCouponFile(j) || (isRebateFile(j) && j.coupon)) SRC.coupon = f.name;
       renderHead();
     } catch (e) { $('rulesMsg').textContent = '匯入失敗：' + e.message; }
     ev.target.value = '';
@@ -887,7 +978,7 @@
     item(c.upfrontMode ? '保費折扣' : '基本回贈', c.base + c.unit, c.baseAmt);
     item('配搭指定產品額外優惠', c.ext + c.unit, c.extAmt);
     item((p.oName && p.oName !== '其他優惠') ? '其他優惠｜' + p.oName : '其他優惠', c.oP + '%', c.otherAmt);
-    if (c.couponAmt) item('電子保費現金券', '現金券', c.couponAmt);
+    if (c.couponAmt) item('電子保費現金券', c.couponTag, c.couponAmt);
     if (c.pre) item('預繳優惠利息', '預繳' + c.pre.n + '年・保證年利率 ' + c.pre.rate + '%', c.pre.tot);
     item('總優惠金額', '總優惠百分比 ' + c.pctTxt, c.totDed, true);
 
@@ -1074,7 +1165,7 @@
   });
 
   // ---------- 啟動 ----------
-  // 自動讀取同一資料夾的 rebate.json（保費回贈）及 prepay.json（預繳優惠）；每期只需更換這兩個檔案
+  // 自動讀取同一資料夾的 rebate.json（保費回贈）、prepay.json（預繳優惠）及 coupon.json（電子保費現金券）；每期只需更換這些檔案
   async function loadFiles() {
     const get = async name => {
       let r;
@@ -1082,7 +1173,7 @@
       if (!r.ok) return {};
       try { return { data: await r.json() }; } catch (e) { return { bad: true }; }
     };
-    const res = await Promise.all([get('rebate.json'), get('prepay.json')]);
+    const res = await Promise.all([get('rebate.json'), get('prepay.json'), get('coupon.json')]);
     const errs = [];
     const use = (name, x, key, ok) => {
       if (x.bad) { errs.push(name + ' 格式有錯（可能貼漏或多了符號）'); return; }
@@ -1091,10 +1182,12 @@
         if (!ok(x.data)) throw new Error('內容與檔名不對應');
         setRules(mergeRules(R, x.data), '');
         SRC[key] = name;
+        if (key === 'rebate' && x.data.coupon) SRC.coupon = name;
       } catch (e) { errs.push(name + '：' + e.message); }
     };
     use('rebate.json', res[0], 'rebate', isRebateFile);
     use('prepay.json', res[1], 'prepay', isPrepayFile);
+    use('coupon.json', res[2], 'coupon', isCouponFile);
     renderHead();
     if (errs.length) {
       const m = $('loadMsg');
