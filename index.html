@@ -28,10 +28,17 @@
     /* ---------- 卡片 ---------- */
     section{background:#fff;border-radius:22px;border:1px solid #e6e9f2;box-shadow:0 1px 2px rgba(20,26,46,.04),0 12px 32px rgba(20,26,46,.08);padding:28px;margin-bottom:22px}
     section.plan,#cmpSec,#rulesSec{scroll-margin-top:76px}
-    @keyframes planIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
-    @keyframes planGlow{0%{box-shadow:0 0 0 0 rgba(232,163,61,.7),0 12px 32px rgba(20,26,46,.08)}60%{box-shadow:0 0 0 10px rgba(232,163,61,.25),0 12px 32px rgba(20,26,46,.08)}100%{box-shadow:0 0 0 16px rgba(232,163,61,0),0 12px 32px rgba(20,26,46,.08)}}
-    section.plan.fresh{animation:planIn .5s ease-out,planGlow 1.8s ease-out}
-    section.plan.ping{animation:planGlow 1.8s ease-out}
+    /* 新增／跳轉方案的效果：卡片輕輕升起，頂部一條金線由左至右畫出 */
+    section.plan{position:relative}
+    @keyframes planIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+    @keyframes planLift{from{box-shadow:0 1px 2px rgba(20,26,46,.04),0 30px 70px rgba(20,26,46,.2)}to{box-shadow:0 1px 2px rgba(20,26,46,.04),0 12px 32px rgba(20,26,46,.08)}}
+    @keyframes planLine{0%{transform:scaleX(0);opacity:1}45%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+    section.plan.fresh{animation:planIn .7s cubic-bezier(.2,.8,.2,1),planLift 1.4s ease-out}
+    section.plan.fresh::before,section.plan.ping::before{content:"";position:absolute;top:-1px;left:24px;right:24px;height:2px;border-radius:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#e8a33d 25%,#f3cf8a 60%,transparent);transform-origin:left center;animation:planLine 1.7s ease-out both}
+    /* 新增方案時，卡片內每一格按「由上到下、由左至右」的次序逐格出現（每格的延遲時間由 focusPlan 設定） */
+    @keyframes rvIn{from{opacity:0;transform:translate(-18px,-8px)}to{opacity:1;transform:none}}
+    .rv{animation:rvIn .5s cubic-bezier(.2,.8,.2,1) both}
+    @media (prefers-reduced-motion:reduce){.rv{animation:none}}
 
     /* ---------- 使用步驟（工具列下方） ---------- */
     .guide{display:flex;flex-wrap:wrap;gap:8px 8px;align-items:center;margin-top:18px;padding-top:16px;border-top:2px dashed var(--dash);font-size:13px}
@@ -65,10 +72,19 @@
     .nav-l{flex:none;font-size:12px;font-weight:700;letter-spacing:1px;color:var(--mut);padding:0 8px 0 10px;border-right:1px solid #d5dbe8;margin-right:4px}
     .chips{position:relative;flex:1;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch}
     .nav-x{flex:none;display:flex;gap:6px;padding-left:8px;margin-left:4px;border-left:1px solid #d5dbe8}
-    .chip{flex:0 0 auto;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;color:var(--mut);border-radius:10px;padding:8px 16px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s}
+    /* 按鈕本身一律透明、無邊框（強制，避免被瀏覽器或預覽環境的預設按鈕樣式蓋過） */
+    .chip{flex:0 0 auto;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-appearance:none;appearance:none;margin:0;border:0!important;background:transparent!important;box-shadow:none!important;color:var(--mut);border-radius:10px;padding:8px 16px;font-size:14px;font-weight:600;line-height:1.4;font-family:inherit;cursor:pointer;transition:color .3s}
     .chip:hover{color:var(--navy)}
     .chip.cmp{color:var(--gold-d)}
-    .chip.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px rgba(20,26,46,.28)}
+    .chip.on{color:var(--navy)}
+    /* 深藍色滑塊：蓋在目前方案的按鈕上面，自己顯示方案名稱（白字），在按鈕之間平滑滑動；位置、大小和文字由 moveInd 設定 */
+    .ind{position:absolute;left:0;top:0;z-index:2;width:0;height:0;padding:0 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;border-radius:10px;background:#141a2e;color:#fff;font-size:14px;font-weight:600;box-shadow:0 2px 8px rgba(20,26,46,.28);pointer-events:none;opacity:0;transition:transform .45s cubic-bezier(.3,.8,.2,1),width .45s cubic-bezier(.3,.8,.2,1),opacity .3s}
+    .ind.vis{opacity:1}
+    /* 導覽列首次出現：整列由左至右展開；新方案的按鈕由左邊滑入 */
+    @keyframes navIn{from{opacity:0;-webkit-clip-path:inset(-30px 100% -30px -30px);clip-path:inset(-30px 100% -30px -30px)}to{opacity:1;-webkit-clip-path:inset(-30px -30px -30px -30px);clip-path:inset(-30px -30px -30px -30px)}}
+    @keyframes chipIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+    .nav.show{animation:navIn .7s cubic-bezier(.2,.8,.2,1)}
+    .chip.in{animation:chipIn .5s cubic-bezier(.2,.8,.2,1) both}
 
     /* ---------- 表單 ---------- */
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
@@ -116,17 +132,17 @@
     .offer.on{background:#fff8ec;border-color:var(--gold);box-shadow:inset 4px 0 0 var(--gold)}
     .offer input[type=checkbox]{width:18px;height:18px;margin:0;flex:none;accent-color:var(--gold-d)}
     .offer .ot{flex:1 1 200px;min-width:0}
-    .offer .ot b{display:block;font-size:14.5px;font-weight:700;color:var(--navy)}
-    .offer .ot small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-top:2px;line-height:1.5}
+    .offer .ot>b{display:block;font-size:14.5px;font-weight:700;color:var(--navy)}
+    .offer .ot>small{display:block;font-size:12px;font-weight:400;color:var(--mut);margin-top:2px;line-height:1.5}
     .offer .oc{flex:1 1 260px;max-width:420px}
-    /* 現金券一行：左邊勾選＋名稱，右邊金額；下方以標籤顯示每款現金券可用張數 */
-    .offer .ckl{display:flex;align-items:center;gap:14px;flex:1 1 200px;min-width:0;margin:0;cursor:pointer}
-    .cps{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
+    /* 現金券一行：與其他優惠同款——左邊勾選＋名稱，名稱下方以小標籤顯示每款現金券可用張數；右邊金額 */
+    .offer .ckl{display:flex;align-items:center;gap:14px;flex:1 1 260px;min-width:0;margin:0;cursor:pointer}
+    .cps{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
     .cps:empty{display:none}
-    .cpc{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#7a5312;background:#fff;border:1px solid #f0cd8a;border-radius:99px;padding:5px 14px;font-variant-numeric:tabular-nums}
-    .cpc em{font-style:normal;font-weight:500;font-size:12.5px;color:#9aa5b8}
+    .cpc{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12.5px;font-weight:700;line-height:1.5;color:#7a5312;background:#fff;border:1px solid #f0cd8a;border-radius:99px;padding:2px 11px;font-variant-numeric:tabular-nums}
+    .cpc em{font-style:normal;font-weight:500;font-size:11.5px;color:#9aa5b8}
     .cpc b{color:var(--navy);font-weight:800;margin-left:2px}
-    .cpc.off{font-weight:600;color:var(--mut);border-color:var(--line)}
+    .cpc.off{font-weight:500;color:var(--mut);border-color:var(--line)}
     /* 預繳保費的設定框：白底虛線、向右縮入，屬於上一行的附屬設定，不搶優惠事項的目光 */
     .offer.sub{background:#fff;border:2px dashed var(--dash);box-shadow:none;margin-left:34px;padding:12px 14px}
     .offer.sub .grid{flex:1 1 100%}
@@ -335,10 +351,10 @@
       </div>
     </section>
 
-    <!-- 導覽列：左邊快速跳轉，右邊匯出；未有方案時隱藏 -->
+    <!-- 導覽列：左邊快速跳轉，右邊匯出；未有方案時隱藏。navInd = 在按鈕之間滑動的深藍色滑塊（蓋在按鈕上面，自己顯示方案名稱） -->
     <div id="navBar" class="nav" style="display:none">
       <span class="nav-l">快速跳轉</span>
-      <nav id="nav" class="chips"></nav>
+      <nav id="nav" class="chips"><div class="ind" id="navInd"></div></nav>
       <div class="nav-x">
         <button class="btn dark sm" id="pdf">⬇ <span class="xl">匯出 </span>PDF</button>
         <button class="btn dark sm" id="exp">⬇ <span class="xl">匯出 </span>Excel</button>
@@ -474,6 +490,7 @@
   let cur = 'US$';
   let plans = [];
   let popSub = -1;   // 剛勾選「預繳保費」的方案編號：重繪時為其設定框加上展開動畫
+  let navNew = -1;   // 剛新增或複製的方案編號：重繪導覽列時，該按鈕由左邊滑入
   const verTxt = () => (R.version || '') + (R.prepay && R.prepay.version ? '＋' + R.prepay.version : '');
 
   // useC = 是否使用電子保費現金券優惠（預設勾選）
@@ -528,7 +545,7 @@
   // 現金券以保單貨幣的面額顯示（例如 US$1,250券）
   const cName = t => cur + f0((t.value || {})[cur] || 0) + '券';
   const couponDesc = n => R.coupon.types.map((t, k) => n[k] ? cName(t) + '×' + n[k] : '').filter(Boolean).join('、');
-  // 第二步現金券一行下方的標籤：每款現金券的面額（旁邊註明港幣面額）及可用張數
+  // 第二步現金券名稱下方的小標籤：每款現金券的面額（旁邊註明港幣面額）及可用張數
   function couponChips(c) {
     if (!c.useC || c.cManual || !hasCoupon()) return '';
     const mute = s => '<span class="cpc off">' + s + '</span>';
@@ -756,11 +773,12 @@
         f('預繳保證年利率', 'preR', '', '', true) + '</div></div>';
     }
     // 電子保費現金券：可勾選是否使用。勾選後，金額欄留空 = 自動按最多可用計算；填數字 = 以手動金額為準
-    // 下方標籤（每款現金券的面額及可用張數）和金色標示由 renderRes 更新
+    // 版面與其他優惠一致：左邊是名稱，名稱下方的小標籤顯示每款現金券的面額及可用張數；右邊是金額
+    // 小標籤和金色標示由 renderRes 更新
     const useC = p.useC !== false;
-    h += '<div class="offer" id="ofc' + i + '"><label class="ckl"><input type="checkbox" data-i="' + i + '" data-k="useC"' + (useC ? ' checked' : '') + '><span class="ot"><b>電子保費現金券</b></span></label>' +
-      (useC ? '<div class="in oc"><span class="pre">' + esc(cur) + '</span><input type="text" class="auto-in" inputmode="decimal" data-i="' + i + '" data-k="coupon" value="' + esc(p.coupon) + '" placeholder=""><span class="au">自動計算</span></div>' +
-        '<div class="cps" id="cps' + i + '"></div>' : '') + '</div>';
+    h += '<div class="offer" id="ofc' + i + '"><label class="ckl"><input type="checkbox" data-i="' + i + '" data-k="useC"' + (useC ? ' checked' : '') + '>' +
+      '<span class="ot"><b>電子保費現金券</b><span class="cps" id="cps' + i + '"></span></span></label>' +
+      (useC ? '<div class="in oc"><span class="pre">' + esc(cur) + '</span><input type="text" class="auto-in" inputmode="decimal" data-i="' + i + '" data-k="coupon" value="' + esc(p.coupon) + '" placeholder=""><span class="au">自動計算</span></div>' : '') + '</div>';
     // 其他優惠：名稱和百分比合併在同一欄
     h += '<div class="offer" id="ofo' + i + '"><span class="ot"><b>其他優惠</b><small>左邊填名稱（會顯示在明細和摘要內），右邊填佔保費的百分比；沒有可留空</small></span>' +
       '<div class="in oc two"><input type="text" data-i="' + i + '" data-k="oName" value="' + esc(p.oName) + '" placeholder="優惠名稱">' +
@@ -822,7 +840,7 @@
     setAuto('levy', f2(Math.min(c.P * R.levy.rate, R.levy.cap[cur] || 0)));
     setAuto('coupon', canC ? f0(c.couponAmt) : null, hasCoupon() ? '請手動輸入' : '0');
     if (p.prepay && prepayOK(p)) setAuto('preR', String(tierRate(prepayOpt(p).tiers, c.P / (R.fx[cur] || 1))));
-    // 現金券／其他優惠：有金額時整行以金色標示；現金券下方以標籤顯示每款可用張數
+    // 現金券／其他優惠：有金額時整行以金色標示；現金券名稱下方以小標籤顯示每款可用張數
     const rc = $('ofc' + i), ro = $('ofo' + i), cp = $('cps' + i);
     if (rc) rc.classList.toggle('on', c.useC && c.couponAmt > 0);
     if (ro) ro.classList.toggle('on', num(p.oPct) > 0);
@@ -841,15 +859,47 @@
 
   // ---------- 方案導覽列 ----------
   // 每個方案一個按鈕，另加「方案比較」；右邊是匯出按鈕；沒有方案時整列隱藏
+  // 首次出現：整列由左至右展開，按鈕逐個由左邊滑入；之後新增或複製方案：只有新按鈕滑入
+  // 深藍色滑塊（#navInd）是獨立的元素，重繪按鈕時保留不動，所以可以在按鈕之間平滑滑動
   let navOn = null;
   function renderNav() {
-    $('navBar').style.display = plans.length ? 'flex' : 'none';
-    $('nav').innerHTML = plans.map((p, i) => '<button type="button" class="chip" data-go="' + i + '">' + esc(p.name || '方案' + (i + 1)) + '</button>').join('') +
-      '<button type="button" class="chip cmp" data-go="cmp">方案比較</button>';
+    const bar = $('navBar'), nav = $('nav'), was = bar.style.display !== 'none';
+    bar.style.display = plans.length ? 'flex' : 'none';
+    const first = plans.length > 0 && !was;
+    const cls = k => (first || k === navNew) ? ' in' : '';
+    const dly = k => first ? ' style="animation-delay:' + (250 + k * 80) + 'ms"' : '';
+    nav.querySelectorAll('.chip').forEach(c => c.remove());
+    nav.insertAdjacentHTML('beforeend', plans.map((p, i) => '<button type="button" class="chip' + cls(i) + '"' + dly(i) + ' data-go="' + i + '">' + esc(p.name || '方案' + (i + 1)) + '</button>').join('') +
+      '<button type="button" class="chip cmp' + (first ? ' in' : '') + '"' + dly(plans.length) + ' data-go="cmp">方案比較</button>');
+    if (!plans.length) $('navInd').classList.remove('vis');
+    if (first) {
+      bar.classList.remove('show');
+      void bar.offsetWidth;
+      bar.classList.add('show');
+      setTimeout(() => bar.classList.remove('show'), 800);
+    }
+    navNew = -1;
     navOn = null;
     markNav();
   }
-  // 標示畫面目前所在的方案，並把該按鈕移到導覽列中間
+  // 把深藍色滑塊移到指定按鈕上面，並顯示該按鈕的名稱（白字）
+  // 滑塊蓋在按鈕上面、自己帶文字，所以不受按鈕本身的底色影響
+  // 首次顯示時直接定位（不由左邊滑過來），之後才有滑動效果
+  function moveInd(c) {
+    const ind = $('navInd');
+    if (!c) { ind.classList.remove('vis'); return; }
+    const first = !ind.classList.contains('vis');
+    if (first) ind.style.transition = 'none';
+    ind.textContent = c.textContent;
+    ind.style.background = '#141a2e';
+    ind.style.color = '#fff';
+    ind.style.width = c.offsetWidth + 'px';
+    ind.style.height = c.offsetHeight + 'px';
+    ind.style.lineHeight = c.offsetHeight + 'px';
+    ind.style.transform = 'translate(' + c.offsetLeft + 'px,' + c.offsetTop + 'px)';
+    if (first) { void ind.offsetWidth; ind.style.transition = ''; ind.classList.add('vis'); }
+  }
+  // 標示畫面目前所在的方案：滑塊滑到該按鈕，並把按鈕平滑移到導覽列中間
   function markNav() {
     const nav = $('nav'), chips = nav.querySelectorAll('.chip');
     if (!plans.length || !chips.length) return;
@@ -858,10 +908,14 @@
     for (let i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().top <= 140) on = i;
     if ($('cmpSec').getBoundingClientRect().top <= 140) on = chips.length - 1;
     chips.forEach((c, k) => c.classList.toggle('on', k === on));
+    moveInd(chips[on]);
     if (on !== navOn) {
       navOn = on;
       const c = chips[on];
-      if (c) nav.scrollLeft = c.offsetLeft - (nav.clientWidth - c.offsetWidth) / 2;
+      if (c) {
+        const l = c.offsetLeft - (nav.clientWidth - c.offsetWidth) / 2;
+        try { nav.scrollTo({ left: l, behavior: 'smooth' }); } catch (e) { nav.scrollLeft = l; }
+      }
     }
   }
   function goTo(el) {
@@ -877,7 +931,10 @@
     renderNav();
   }
 
-  // 捲動到指定方案。新增或複製方案：淡入加金色光暈；由導覽列點選（soft）：只有金色光暈
+  // 新增方案時逐格出現的元素（按網頁次序，即由上到下、同一行由左至右）
+  const RV_SEL = ':scope>.chead,:scope>.step,:scope>.grid>div,:scope>.offers>*,' +
+    '[id^="res"]>.step,[id^="res"]>.warn,[id^="res"]>.cards>.card,[id^="res"]>.notes,[id^="res"]>.bd,[id^="res"]>.th-bar,[id^="res"]>.scroll,[id^="res"]>.sumbox';
+  // 捲動到指定方案。新增或複製方案（fresh）：卡片升起＋頂部金線＋卡片內容逐格出現；由導覽列點選（soft → ping）：只有頂部金線
   function focusPlan(i, soft) {
     const el = $('plans').children[i];
     if (!el) return;
@@ -885,6 +942,12 @@
     el.classList.remove('fresh', 'ping');
     void el.offsetWidth;
     el.classList.add(cls);
+    if (!soft) {
+      let items = [];
+      try { items = Array.prototype.slice.call(el.querySelectorAll(RV_SEL)); } catch (e) {}
+      items.forEach((x, k) => { x.classList.add('rv'); x.style.animationDelay = (120 + Math.min(k, 30) * 55) + 'ms'; });
+      setTimeout(() => items.forEach(x => { x.classList.remove('rv'); x.style.animationDelay = ''; }), 120 + 31 * 55 + 700);
+    }
     goTo(el);
     setTimeout(() => el.classList.remove(cls), 1900);
   }
@@ -989,6 +1052,7 @@
     }
     if (act === 'del') { plans.splice(i, 1); renderPlans(); return; }
     const cp = JSON.parse(JSON.stringify(plans[i])); cp.name += '（副本）'; plans.splice(i + 1, 0, cp);
+    navNew = i + 1;
     renderPlans(); focusPlan(i + 1);
   });
   $('nav').addEventListener('click', ev => {
@@ -1001,7 +1065,9 @@
     navTick = true;
     requestAnimationFrame(() => { navTick = false; markNav(); });
   }, { passive: true });
-  $('addPlan').addEventListener('click', () => { plans.push(newPlan()); renderPlans(); focusPlan(plans.length - 1); });
+  // 視窗大小或方向改變時，重新對齊滑塊
+  window.addEventListener('resize', () => markNav());
+  $('addPlan').addEventListener('click', () => { plans.push(newPlan()); navNew = plans.length - 1; renderPlans(); focusPlan(plans.length - 1); });
   $('cpCmp').addEventListener('click', () => copyCmp($('cpCmp')));
   $('cur').addEventListener('change', () => { cur = $('cur').value; renderPlans(); });
   // 頁底「規則設定」：顯示或收起優惠規則
