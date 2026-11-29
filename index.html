@@ -324,20 +324,6 @@
       #pdfWrap .pp:last-child{break-after:auto;page-break-after:auto}
       #pdfWrap.fit .pp.ls{page:auto;zoom:.7}
     }
-
-    /* ===== 香檳金背景 ===== */
-    body{background:#f3e6d0}
-    body::before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;pointer-events:none;
-      background:
-        radial-gradient(900px 600px at 88% 6%,rgba(255,250,240,.75),transparent 60%),
-        radial-gradient(760px 560px at 2% 88%,rgba(214,180,128,.38),transparent 62%),
-        linear-gradient(160deg,#faf1e1 0%,#f1e0c4 48%,#e6cfa9 100%)}
-    section{border-color:#e6d6b8}
-    .nav{background:rgba(250,241,225,.94);border-color:#e6d6b8}
-    .empty{background:rgba(255,255,255,.6);border-color:#d3bb8e}
-    footer{color:#806c4a}
-    footer a{color:#9c8455}
-    @media print{body::before{display:none!important}}
   </style>
   </head>
   <body>
