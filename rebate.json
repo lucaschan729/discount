@@ -21,32 +21,33 @@
      { "term": "10年", "years": 10, "unit": "%", "tiers": [[0,5],[10000,6],[30000,7],[50000,8],[100000,10]], "sched": { "mode": "once" }, "end": "2026-12-31" },
      { "term": "一次性繳付", "years": 1, "unit": "%", "tiers": [[100000,1],[300000,2],[600000,3],[1000000,4]], "sched": { "mode": "upfront" }, "end": "2026-12-31" }
     ] },
-    { "id": "youyue", "name": "年金 - 優悅年金保險計劃", "terms": [
-     { "term": "一次性繳付（0年累積期）", "years": 1, "unit": "%", "tiers": [[0,6],[100000,7],[200000,8]], "sched": { "mode": "upfront" }, "end": "2026-12-31" },
-     { "term": "一次性繳付（5年累積期）", "years": 1, "unit": "%", "tiers": [[0,10],[100000,11],[200000,12]], "sched": { "mode": "upfront" }, "end": "2026-12-31" }
+    { "id": "youyue", "name": "年金 - 優悅年金保險計劃", "noCoupon": true, "terms": [
+     { "term": "一次性繳付（0年累積期）", "years": 1, "unit": "%", "tiers": [[0,6],[100000,7],[200000,8]], "sched": { "mode": "upfront" }, "end": "2026-12-31", "note": "電子保費現金券不適用；保單須於2027年3月31日或之前繕發" },
+     { "term": "一次性繳付（5年累積期）", "years": 1, "unit": "%", "tiers": [[0,10],[100000,11],[200000,12]], "sched": { "mode": "upfront" }, "end": "2026-12-31", "note": "電子保費現金券不適用；保單須於2027年3月31日或之前繕發" }
     ] },
-    { "id": "qdap", "name": "年金 - AIA延期年金計劃2（只限香港）", "terms": [
-     { "term": "按計劃", "years": 0, "unit": "%", "tiers": [[5000,20]], "sched": { "mode": "equal", "n": 4 }, "end": "2026-12-31" }
+    { "id": "qdap", "name": "年金 - AIA延期年金計劃2（只限香港）", "noCoupon": true, "terms": [
+     { "term": "按計劃", "years": 0, "unit": "%", "tiers": [[5000,20]], "sched": { "mode": "equal", "n": 4 }, "end": "2026-12-31", "note": "不可與其他推廣優惠同時使用（包括電子保費現金券），「其他優惠」請留空；保費回贈不可扣稅" }
     ] },
     { "id": "huoran", "name": "人壽 - 「活然人生」保險計劃", "terms": [
      { "term": "5年", "years": 5, "unit": "%", "tiers": [[0,20],[25000,25],[45000,30]], "extras": [{ "label": "已配搭指定危疾（投保額達5萬美元）", "add": 5 }, { "label": "已配搭環宇盈活／財富盈活（年保費達5萬美元）", "add": 5 }], "cap": 40, "sched": { "mode": "equal", "n": 4 }, "end": "2026-12-31" },
      { "term": "30年", "years": 30, "unit": "%", "tiers": [[0,20],[6000,25],[10000,30]], "extras": [{ "label": "已配搭指定危疾（投保額達5萬美元）", "add": 5 }, { "label": "已配搭環宇盈活／財富盈活（年保費達5萬美元）", "add": 5 }], "cap": 40, "sched": { "mode": "equal", "n": 4 }, "end": "2026-12-31" }
     ] },
     { "id": "aibanhang", "name": "危疾 - 「愛伴航」保險計劃2系列", "terms": [
-     { "term": "10年", "years": 10, "unit": "m", "tiers": [[0,4],[8000,4.5],[16000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31", "xp": { "baseAdd": 5, "extras": [7,5], "cap": 22, "steps": [6,7] } },
-     { "term": "18年", "years": 18, "unit": "m", "tiers": [[0,4],[5000,4.5],[10000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31", "xp": { "baseAdd": 5, "extras": [7,5], "cap": 22, "steps": [6,7] } },
-     { "term": "25年", "years": 25, "unit": "m", "tiers": [[0,4],[4000,4.5],[8000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31", "xp": { "baseAdd": 5, "extras": [7,5], "cap": 22, "steps": [6,7] } }
+     { "term": "10年", "years": 10, "unit": "m", "tiers": [[0,4],[8000,4.5],[16000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31", "xp": { "baseAdd": 5, "extras": [7,5], "cap": 22, "steps": [6,7] }, "note": "保費金額請只輸入定期保費（回贈及分級只按定期保費計算，不包括額外保費）" },
+     { "term": "18年", "years": 18, "unit": "m", "tiers": [[0,4],[5000,4.5],[10000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31", "xp": { "baseAdd": 5, "extras": [7,5], "cap": 22, "steps": [6,7] }, "note": "保費金額請只輸入定期保費（回贈及分級只按定期保費計算，不包括額外保費）" },
+     { "term": "25年", "years": 25, "unit": "m", "tiers": [[0,4],[4000,4.5],[8000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31", "xp": { "baseAdd": 5, "extras": [7,5], "cap": 22, "steps": [6,7] }, "note": "保費金額請只輸入定期保費（回贈及分級只按定期保費計算，不包括額外保費）" }
     ] },
     { "id": "jianzhi", "name": "危疾 - 「簡緻‧愛伴航」保險計劃", "terms": [
      { "term": "10年", "years": 10, "unit": "m", "tiers": [[0,4],[8000,4.5],[16000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31" },
      { "term": "18年", "years": 18, "unit": "m", "tiers": [[0,4],[5000,4.5],[10000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31" },
      { "term": "25年", "years": 25, "unit": "m", "tiers": [[0,4],[4000,4.5],[8000,5]], "extras": [{ "label": "已配搭指定儲蓄保險計劃", "add": 3 }, { "label": "已配搭指定醫療保險計劃", "add": 2 }], "cap": 10, "sched": { "mode": "steps", "steps": [2,3] }, "end": "2026-12-31" }
     ] },
-    { "id": "medical", "name": "醫療 - 指定醫療保障（自願醫保／尊耀／睿選）", "terms": [
-     { "term": "每年續保", "years": 0, "unit": "m", "tiers": [[0,7]], "extras": [{ "label": "已配搭指定保險計劃", "add": 2 }], "cap": 9, "sched": { "mode": "steps", "steps": [3,3] }, "end": "2026-12-31" }
+    { "id": "medical", "name": "醫療 - 指定醫療保障（自願醫保／尊耀／睿選／明珠）", "terms": [
+     { "term": "自願醫保標準／靈活／尊耀／睿選、「尊耀」「睿選」", "years": 0, "unit": "m", "tiers": [[0,7]], "extras": [{ "label": "已配搭指定保險計劃", "add": 2 }], "cap": 9, "sched": { "mode": "steps", "steps": [3,3] }, "end": "2026-12-31" },
+     { "term": "「尊耀明珠」／「睿選明珠」（另加終身回贈）", "years": 0, "unit": "m", "tiers": [[0,7]], "extras": [{ "label": "已配搭指定保險計劃", "add": 2 }], "cap": 9, "sched": { "mode": "steps", "steps": [3,3] }, "life": 1, "end": "2026-12-31", "note": "明珠終身回贈（每個保單週年1個月）可與7+2個月回贈同時享有；終身回贈推廣期由2026年11月1日開始" }
     ] },
-    { "id": "pearl", "name": "醫療 - 特選明珠醫療保障（終身回贈，可與其他明珠優惠共用）", "terms": [
-     { "term": "每年續保", "years": 0, "unit": "m", "tiers": [[0,1]], "sched": { "mode": "lifetime" }, "end": "2026-12-31" }
+    { "id": "pearl", "name": "醫療 - 極臻•至尊明珠／至尊明珠5醫療計劃（終身回贈）", "terms": [
+     { "term": "按計劃（包括附加契約）", "years": 0, "unit": "m", "tiers": [[0,0]], "sched": { "mode": "steps", "steps": [] }, "life": 1, "end": "2026-12-31", "note": "推廣期由2026年11月1日開始；每個保單週年1個月，直至保單終止" }
     ] },
     { "id": "qihu", "name": "醫療 - 「啟護您」- 癌症藥物保障", "terms": [
      { "term": "按計劃", "years": 0, "unit": "m", "tiers": [[0,1]], "sched": { "mode": "steps", "steps": [1] }, "end": "2026-12-31" }
