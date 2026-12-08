@@ -211,6 +211,9 @@
     .tbl tbody tr.tot td.yr span{background:var(--navy);border-color:var(--navy);color:var(--gold2);letter-spacing:2px}
     .tbl tbody tr.tot td.ded{color:var(--neg)}
     .tbl tbody tr.tot td.pay{background:#fdefd3;color:#7a5312;font-size:17px}
+    /* 每個優惠項目獨立成一塊；項目內的每一行各自換行 */
+    .it{display:block;line-height:1.7}
+    .it+.it{margin-top:4px}
 
     .note{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.7}
     .sumbox{margin-top:22px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:14px 16px}
@@ -290,6 +293,7 @@
     .pp-t td small{font-size:10px;color:#64748b;font-weight:400}
     .pp-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:99px;padding:1px 9px}
     .pp-t tr.tot .pp-tag{background:#fff}
+    .pp-t .it+.it{margin-top:3px}
     .pp-sum{border:1px solid #e2e8f0;border-left:4px solid #f59e0b;border-radius:8px;background:#f8fafc;padding:9px 14px;font-size:11.5px;line-height:1.75}
     .pp-sum .t{font-weight:700;color:#b45309}
     .pp-sum .tt{font-weight:700;font-size:13px;margin-top:5px;padding-top:5px;border-top:1.5px dashed #94a3b8}
@@ -310,11 +314,10 @@
     }
 
     /* ===== 自動換行＋統一尺寸 ===== */
-    td,th,.card small,.card b,.card em,.offer .ot,.notes span,.sumtxt,.hint,.btag,.cpc,.step small,.warn{overflow-wrap:anywhere;word-break:break-word}
+    td,th,.card small,.card em,.offer .ot,.notes span,.sumtxt,.hint,.step small,.warn{overflow-wrap:break-word;word-break:normal}
     .tbl,.bdt{table-layout:fixed;width:100%;min-width:0!important}
     .tbl th,.tbl td,.bdt th,.bdt td{white-space:normal!important}
-    .tbl td.yr span,.tbl td.ded,.tbl td.pay,.tbl td.dt,.bdt td.bamt,.btag,.cpc{white-space:normal!important}
-    .tbl td.yr span{display:inline-block;max-width:100%}
+    .tbl td.yr span{white-space:normal;display:inline-block;max-width:100%}
     .cpc{display:inline-flex;flex-wrap:wrap}
     /* 每年實繳保費：5 欄／6 欄（有繳費日期）固定欄寬 */
     .tbl:not(.hd6):not(#cmp) th:nth-child(1){width:16%}
@@ -336,7 +339,7 @@
     #cmp th:nth-child(5){width:14%}
     #cmp th:nth-child(6){width:14%}
     #cmp th:nth-child(7){width:12%}
-    /* 統一行高：每行至少同高，文字太長時才一起撐高 */
+    /* 統一行高：表格內每一行的高度一律相同（由程式量度最高的一行後套用到所有行） */
     .tbl tbody td{height:64px}
     .bdt td{height:56px}
     .bdt td.bname{width:auto}
@@ -344,7 +347,18 @@
     .cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:stretch}
     .card{min-height:98px}
     /* PDF 內的表格同樣自動換行 */
-    .pp-t td,.pp-t th,.pp-info b,.pp-sum div{overflow-wrap:anywhere}
+    .pp-t td,.pp-t th,.pp-info b,.pp-sum div{overflow-wrap:break-word}
+
+    /* ===== 數字、金額、日期不換行 ===== */
+    .tbl td.ded .it,.tbl td.ded,.tbl td.pay,.tbl td.dt,.tbl td.pc,
+    .bdt td.bamt,
+    .card b,
+    .btag,.cpc,.cpc b,.cpc em,
+    .in input,.in span,
+    #cmp td:nth-child(3),#cmp td:nth-child(4),#cmp td:nth-child(5),#cmp td:nth-child(6),#cmp td:nth-child(7),
+    .tbl td:nth-child(2){white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important}
+    .tbl.hd6 td:nth-child(2),.tbl.hd6 td:nth-child(3){white-space:nowrap!important}
+    .pp-t td.d,.pp-t td.p,.pp-t td.dt,.pp-t td.r,.pp-cards b{white-space:nowrap}
   </style>
   </head>
   <body>
@@ -415,6 +429,8 @@
   <script>
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // 轉義並把換行符號變成 <br>（優惠項目內的每一行各自獨立換行）
+  const nl = s => esc(s).replace(/\n/g, '<br>');
   const num = s => { const v = parseFloat(String(s == null ? '' : s).replace(/[,\s$]/g, '')); return isNaN(v) ? 0 : v; };
   const f0 = v => Math.round(v).toLocaleString('en-US');
   const f2 = v => v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -433,6 +449,19 @@
   const TH = ['保單年度', '原保費（包括保費徵費）', '優惠／回贈詳情', '扣減金額（整數）', '實繳保費'];
   const CH = ['方案', '產品', '保費金額', '總原保費', '總優惠', '實繳總額', '總優惠百分比'];
   const DISCLAIMER = '本文件只供參考，優惠以保險公司最新公佈的條款及細則和最終批核為準。';
+
+  // 統一行高：把同一張表內所有行的高度設為最高那一行的高度
+  function eqRows(root) {
+    if (!root) return;
+    root.querySelectorAll('table.tbl tbody, table.bdt tbody, table.pp-t tbody').forEach(tb => {
+      const rs = Array.prototype.slice.call(tb.rows);
+      if (!rs.length) return;
+      rs.forEach(r => { r.style.height = ''; });
+      let h = 0;
+      rs.forEach(r => { h = Math.max(h, r.getBoundingClientRect().height); });
+      if (h > 0) rs.forEach(r => { r.style.height = Math.ceil(h) + 'px'; });
+    });
+  }
 
   // ---------- 日期 ----------
   // 保單生效日期（選填，YYYY-MM-DD）；每年繳費日期 = 生效日期的週年日（2月29日在非閏年順延為2月28日）
@@ -587,6 +616,8 @@
   }
   const cName = t => cur + f0((t.value || {})[cur] || 0) + '券';
   const couponDesc = n => R.coupon.types.map((t, k) => n[k] ? cName(t) + '×' + n[k] : '').filter(Boolean).join('、');
+  // 每款現金券獨立一行（用於每年實繳保費表）
+  const couponLines = n => R.coupon.types.map((t, k) => n[k] ? cName(t) + '×' + n[k] : '').filter(Boolean).join('\n');
   function couponChips(c) {
     if (!c.useC || c.cManual || !hasCoupon()) return '';
     const mute = s => '<span class="cpc off">' + s + '</span>';
@@ -644,7 +675,8 @@
       cInfo = { ap, max: couponMax(p, ap) };
     }
     const couponTag = cInfo && cInfo.max.amt ? couponDesc(cInfo.max.n) : '現金券';
-    const couponAmt = add(1, '電子保費現金券' + (cInfo && cInfo.max.amt ? '（' + couponTag + '）' : ''),
+    // 現金券：名稱一行，之後每款現金券各佔一行
+    const couponAmt = add(1, '電子保費現金券' + (cInfo && cInfo.max.amt ? '\n' + couponLines(cInfo.max.n) : ''),
       cManual ? num(p.coupon) : cInfo ? cInfo.max.amt : 0, '電子保費現金券');
 
     let rb = 0;
@@ -756,6 +788,13 @@
     const th = hasD ? [TH[0], '繳費日期'].concat(TH.slice(1)) : TH.slice();
     return { hasD, th, rows, di: hasD ? 3 : 2 };
   }
+  // 詳情欄：每個優惠項目一塊，項目內每行獨立換行
+  const detHtml = v => v.map(s => '<div class="it">' + nl(s) + '</div>').join('');
+  // 扣減欄：每個金額與左邊同一項目的行數對齊（項目有 n 行，金額塊同樣高 n 行）
+  const dedHtml = (v, det) => v.map((s, k) => {
+    const n = String(det[k] == null ? '' : det[k]).split('\n').length;
+    return '<div class="it" style="min-height:' + (n * 1.7) + 'em">' + esc(s) + '</div>';
+  }).join('');
 
   function bdRows(p, c) {
     const oName = (p.oName && p.oName !== '其他優惠') ? '其他優惠｜' + p.oName : '其他優惠';
@@ -854,8 +893,8 @@
       h += '<tr' + (k === td.rows.length - 1 ? ' class="tot"' : '') + '>' + r.map((v, j) => {
         if (j === 0) return '<td class="yr"><span>' + esc(v) + '</span></td>';
         if (td.hasD && j === 1) return '<td class="dt">' + esc(v) + '</td>';
-        if (j === di) return '<td class="' + na + '">' + v.map(esc).join('<br>') + '</td>';
-        if (j === di + 1) return '<td class="ded' + na + '">' + v.map(esc).join('<br>') + '</td>';
+        if (j === di) return '<td class="' + na + '">' + detHtml(v) + '</td>';
+        if (j === di + 1) return '<td class="ded' + na + '">' + dedHtml(v, r[di]) + '</td>';
         if (j === last) return '<td class="pay">' + esc(v) + '</td>';
         return '<td>' + esc(v) + '</td>';
       }).join('') + '</tr>';
@@ -863,6 +902,7 @@
     h += '</tbody></table></div>';
     if (c.summary) h += '<div class="sumbox"><div class="bar"><b>優惠摘要</b><button class="btn alt sm" data-act="cp" data-i="' + i + '">複製文字</button></div><div class="sumtxt">' + esc(c.summary) + '</div></div>';
     $('res' + i).innerHTML = h;
+    eqRows($('res' + i));
 
     const box = $('plans').children[i];
     const setAuto = (k, val, ph) => {
@@ -889,6 +929,7 @@
         '</td><td class="ded">' + esc(r[4]) + '</td><td class="pay">' + esc(r[5]) + '</td><td class="pc">' + esc(r[6]) + '</td></tr>';
     });
     $('cmp').innerHTML = h + '</tbody>';
+    eqRows($('cmpSec'));
   }
 
   // ---------- 方案導覽列 ----------
@@ -1003,9 +1044,9 @@
   function copyTable(i, b) {
     const p = plans[i], c = calc(p), td = tableData(c, p);
     const cell = v => Array.isArray(v) ? v : [v];
-    const tsv = [td.th.join('\t')].concat(td.rows.map(r => r.map(v => Array.isArray(v) ? v.join('；') : v).join('\t'))).join('\n');
+    const tsv = [td.th.join('\t')].concat(td.rows.map(r => r.map(v => (Array.isArray(v) ? v.join('；') : v).replace(/\n/g, ' ')).join('\t'))).join('\n');
     const html = '<table><thead><tr>' + td.th.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>' +
-      td.rows.map(r => '<tr>' + r.map(v => '<td>' + cell(v).map(esc).join('<br>') + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+      td.rows.map(r => '<tr>' + r.map(v => '<td>' + cell(v).map(nl).join('<br>') + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
     done(b, clip(html, tsv), '複製表格');
   }
   function copyBd(i, b) {
@@ -1087,7 +1128,13 @@
     navTick = true;
     requestAnimationFrame(() => { navTick = false; markNav(); });
   }, { passive: true });
-  window.addEventListener('resize', () => markNav());
+  // 視窗大小改變：重新對齊導覽滑塊，並重新統一表格行高
+  let rzT = null;
+  window.addEventListener('resize', () => {
+    markNav();
+    clearTimeout(rzT);
+    rzT = setTimeout(() => { eqRows($('plans')); eqRows($('cmpSec')); }, 120);
+  });
   $('addPlan').addEventListener('click', () => { plans.push(newPlan()); navNew = plans.length - 1; renderPlans(); focusPlan(plans.length - 1); });
   $('cpCmp').addEventListener('click', () => copyCmp($('cpCmp')));
   $('cur').addEventListener('change', () => { cur = $('cur').value; renderPlans(); });
@@ -1314,17 +1361,23 @@
     sec('三、每年實繳保費');
     td.th.forEach((t, k) => xCell(ws, r, k + 1, k + 1, t, XHEAD));
     ws.getRow(r).height = 34; r++;
+    // 每年行高統一：先算出最高的一行，所有年度行都用同一高度
+    const dets = c.disp.map(row => {
+      const multi = row.items.length > 1;
+      return row.items.length ? row.items.map((x, j) => (multi ? (j + 1) + '. ' : '') + x.label + '：-' + f0(x.amt)).join('\n') : '/';
+    });
+    const dts = c.disp.map(row => hasD ? (dateOf(p, row) || '—') : '');
+    let rowH = 28;
+    c.disp.forEach((row, k) => { rowH = Math.max(rowH, xH(row.label, wd[0]), xH(dets[k], wd[2 + o1]), hasD ? xH(dts[k], wd[1]) : 0); });
     c.disp.forEach((row, k) => {
-      const multi = row.items.length > 1, z = k % 2 ? XC.light : undefined;
-      const det = row.items.length ? row.items.map((x, j) => (multi ? (j + 1) + '. ' : '') + x.label + '：-' + f0(x.amt)).join('\n') : '/';
-      const dt = hasD ? (dateOf(p, row) || '—') : '';
+      const z = k % 2 ? XC.light : undefined;
       xCell(ws, r, 1, 1, row.label, { bold: true, fill: z });
-      if (hasD) xCell(ws, r, 2, 2, dt, { fill: z });
+      if (hasD) xCell(ws, r, 2, 2, dts[k], { fill: z });
       xCell(ws, r, 2 + o1, 2 + o1, r2(row.orig), { fmt: F.f2, fill: z });
-      xCell(ws, r, 3 + o1, 3 + o1, det, { fill: z });
+      xCell(ws, r, 3 + o1, 3 + o1, dets[k], { fill: z });
       xCell(ws, r, 4 + o1, 4 + o1, row.ded ? -row.ded : '/', { fmt: F.neg, bold: true, color: row.ded ? XC.red : XC.navy, fill: z });
       xCell(ws, r, 5 + o1, 5 + o1, r2(row.net), { fmt: F.f2, bold: true, fill: XC.pay, color: XC.payTxt });
-      ws.getRow(r).height = Math.max(24, xH(row.label, wd[0]), xH(det, wd[2 + o1]), hasD ? xH(dt, wd[1]) : 0); r++;
+      ws.getRow(r).height = rowH; r++;
     });
     const T = { bold: true, fill: XC.soft };
     xCell(ws, r, 1, 1, c.lifelong ? '首5年合計' : '總計', T);
@@ -1333,7 +1386,7 @@
     xCell(ws, r, 3 + o1, 3 + o1, '', T);
     xCell(ws, r, 4 + o1, 4 + o1, -c.totDed, Object.assign({ fmt: F.neg }, T, { color: XC.red }));
     xCell(ws, r, 5 + o1, 5 + o1, r2(c.totNet), Object.assign({ fmt: F.f2 }, T, { color: XC.payTxt }));
-    ws.getRow(r).height = 28; r++;
+    ws.getRow(r).height = rowH; r++;
     if (c.pre) {
       const nt = '註：預繳優惠利息實際是存入保單的現金儲備金戶口，上表為方便比較，按年列作扣減。各年利息向下取整，總計按未取整利息計算，故與各年相加可能相差 1 至 2 元。';
       xCell(ws, r, 1, N, nt, { size: 9, italic: true, color: XC.mut, align: 'left', noBorder: true });
@@ -1409,8 +1462,8 @@
       td.rows.map((r, k) => '<tr class="' + (k === td.rows.length - 1 ? 'tot' : k % 2 ? 'z' : '') + '">' + r.map((v, j) => {
         if (j === 0) return '<td class="b">' + esc(v) + '</td>';
         if (td.hasD && j === 1) return '<td class="dt">' + esc(v) + '</td>';
-        if (j === di) return '<td>' + v.map(esc).join('<br>') + '</td>';
-        if (j === di + 1) return '<td class="d">' + v.map(esc).join('<br>') + '</td>';
+        if (j === di) return '<td>' + detHtml(v) + '</td>';
+        if (j === di + 1) return '<td class="d">' + dedHtml(v, r[di]) + '</td>';
         if (j === last) return '<td class="p">' + esc(v) + '</td>';
         return '<td>' + esc(v) + '</td>';
       }).join('') + '</tr>').join('') + '</tbody></table>' +
@@ -1454,15 +1507,16 @@
     return B;
   }
 
-  // 把一組內容塊放進同一頁：太高就整體等比例縮小（向量縮放），確保完整顯示在一頁
+  // 把一組內容塊放進同一頁：先統一表格行高，太高就整體等比例縮小（向量縮放），確保完整顯示在一頁
   function pFit(blocks, ls) {
     const W = ls ? 1031 : 702, CAP = ls ? 612 : 942;
     const m = document.createElement('div');
     m.className = 'pm' + (ls ? ' ls' : '');
     $('pdfWrap').appendChild(m);
-    const html = blocks.map(b => '<div class="pb">' + b + '</div>').join('');
-    m.innerHTML = html;
+    m.innerHTML = blocks.map(b => '<div class="pb">' + b + '</div>').join('');
+    eqRows(m);
     const h = m.offsetHeight;
+    const html = m.innerHTML;
     m.remove();
     if (h <= CAP) return html;
     const s = Math.max(0.4, CAP / h);
