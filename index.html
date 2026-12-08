@@ -384,6 +384,20 @@
     #cmp th:nth-child(5){width:13%}
     #cmp th:nth-child(6){width:15%}
     #cmp th:nth-child(7){width:15%}
+
+    /* ===== 有繳費日期（6 欄）時：重新分配欄寬，避免實繳總額突出 ===== */
+    .tbl.hd6 th:nth-child(1){width:12%}
+    .tbl.hd6 th:nth-child(2){width:17%}
+    .tbl.hd6 th:nth-child(3){width:15%}
+    .tbl.hd6 th:nth-child(4){width:25%}
+    .tbl.hd6 th:nth-child(5){width:13%}
+    .tbl.hd6 th:nth-child(6){width:18%}
+    .tbl.hd6 td.pay{padding-left:8px;padding-right:8px}
+    .tbl.hd6 tbody tr.tot td.pay{font-size:16px}
+    .tbl.hd6 td:nth-child(2){font-size:13.5px}
+    .tbl td.pay,.tbl tbody tr.tot td.pay{overflow:hidden;text-overflow:clip}
+    .tbl td.ded{vertical-align:middle}
+    .tbl td.ded .it{display:flex;align-items:center;justify-content:center}
   </style>
   </head>
   <body>
