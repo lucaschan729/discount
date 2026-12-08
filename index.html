@@ -341,13 +341,6 @@
     .tbl.hd6 th:nth-child(4){width:26%}
     .tbl.hd6 th:nth-child(5){width:12%}
     .tbl.hd6 th:nth-child(6){width:14%}
-    #cmp th:nth-child(1){width:11%}
-    #cmp th:nth-child(2){width:22%}
-    #cmp th:nth-child(3){width:12%}
-    #cmp th:nth-child(4){width:15%}
-    #cmp th:nth-child(5){width:14%}
-    #cmp th:nth-child(6){width:14%}
-    #cmp th:nth-child(7){width:12%}
     .tbl tbody td{height:64px}
     .bdt td{height:56px}
     .bdt td.bname{width:auto}
@@ -379,6 +372,18 @@
     .sumtxt{line-height:1.85}
     label{font-weight:500;letter-spacing:.02em}
     .hint,.card em,.card small,.offer .ot>small,.step small{letter-spacing:.02em}
+
+    /* ===== 方案比較：產品名可換行、表頭不換行、總優惠百分比突出 ===== */
+    #cmp{min-width:780px!important}
+    #cmp th{white-space:nowrap!important;padding:12px 8px;letter-spacing:.02em;font-size:14px}
+    #cmp td.l{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;text-align:left;line-height:1.6}
+    #cmp th:nth-child(1){width:10%}
+    #cmp th:nth-child(2){width:21%}
+    #cmp th:nth-child(3){width:12%}
+    #cmp th:nth-child(4){width:14%}
+    #cmp th:nth-child(5){width:13%}
+    #cmp th:nth-child(6){width:15%}
+    #cmp th:nth-child(7){width:15%}
   </style>
   </head>
   <body>
@@ -478,7 +483,7 @@
     ['繕發', '缮发'], ['繳費', '缴费'], ['繳付', '缴付'], ['實繳', '实缴'], ['預繳', '预缴'], ['保費徵費', '保费征费'], ['徵費', '征费'],
     ['保單', '保单'], ['週年', '周年'], ['回贈', '回赠'], ['危疾', '危疾'], ['長按', '长按'], ['手動', '手动']
   ];
-  const FB = ('優优 計计 費费 險险 產产 繳缴 實实 總总 額额 項项 單单 貨货 幣币 擇择 輸输 選选 開开 啟启 點点 擊击 貼贴 匯汇 複复 製制 檔档 規规 則则 還还 載载 資资 號号 網网 間间 係系 預预 贈赠 該该 據据 對对 說说 組组 認认 類类 個个 價价 條条 覽览 體体 關关 與与 為为 樣样 來来 時时 會会 後后 種种 員员 訊讯 顯显 須须 將将 請请 問问 覆复 蓋盖 鎖锁 閉闭 軟软 電电 話话 擔担 錢钱 補补 歲岁 齡龄 僅仅 戶户 購购 賣卖 賠赔 償偿 護护 華华 協协 議议 辦办 務务 團团 圖图 廣广 應应 學学 記记 讀读 寫写 處处 導导 領领 確确 標标 維维 運运 續续 連连 結结 構构 機机 術术 觀观 經经 濟济 約约 隊队 現现 報报 徵征 繕缮 發发 儲储 備备 週周 進进 願愿 書书 極极 愛爱 簡简 緻致 隨随 讓让 並并 亞亚 權权 範范 圍围 異异 當当 級级 達达 滿满 準准 終终 劃划 責责 專专 銷销 長长 門门 閱阅 顧顾 聲声 證证 驗验 轉转 這这 過过 邊边 遠远 適适 遲迟 裡里 裏里 積积 稅税 稱称 窮穷 給给 絡络 統统 綜综 縮缩 績绩 義义 習习 聯联 聽听 職职 腦脑 臨临 興兴 藥药 獨独 鬆松 變变 買买 賬账 質质 賽赛 趨趋 輕轻 農农 鄉乡 銀银 鑑鉴 陰阴 隱隐 雙双 難难 順顺 頁页 題题 顏颜 風风 養养 館馆 驚惊 鬥斗 鮮鲜 麼么 齊齐 龍龙 內内 嚴严 勞劳 勵励 區区 卻却 參参 寶宝 屬属 帶带 幫帮 廳厅 彙汇 擴扩 損损 搶抢 擬拟 擁拥 敵敌 於于 暫暂 東东 棄弃 歷历 歸归 殘残 氣气 決决 況况 淨净 滅灭 無无 爲为 狀状 獎奖 環环 畫画 盡尽 監监 禮礼 競竞 筆笔 節节 紀纪 紅红 純纯 紙纸 細细 織织 經经 絕绝 絲丝 繼继 羅罗 聖圣 聞闻 脅胁 腳脚 膽胆 臺台 舉举 艱艰 莊庄 藝艺 虛虚 衛卫 裝装 見见 視视 覺觉 觸触 訂订 討讨 訓训 託托 設设 許许 評评 詞词 試试 詳详 誠诚 誤误 誰谁 課课 調调 談谈 諸诸 謀谋 謝谢 識识 讚赞 貝贝 負负 財财 貢贡 貧贫 販贩 貪贪 貴贵 貸贷 貿贸 賀贺 賓宾 賞赏 賴赖 趕赶 跡迹 車车 軌轨 軍军 輛辆 輪轮 辭辞 遞递 遷迁 遺遗 邁迈 鄰邻 醫医 釋释 針针 鈔钞 鈴铃 銅铜 鋼钢 錄录 錯错 鍵键 鏡镜 鐘钟 鐵铁 閒闲 闊阔 陣阵 陸陆 雖虽 頭头 飛飞 飲饮 餘余 馬马 髮发 魚鱼 鳥鸟 麥麦 黃黄 黨党').split(/\s+/).filter(p => p.length === 2);
+  const FB = ('優优 計计 費费 險险 產产 繳缴 實实 總总 額额 項项 單单 貨货 幣币 擇择 輸输 選选 開开 啟启 點点 擊击 貼贴 匯汇 複复 製制 檔档 規规 則则 還还 載载 資资 號号 網网 間间 係系 預预 贈赠 該该 據据 對对 說说 組组 認认 類类 個个 價价 條条 覽览 體体 關关 與与 為为 樣样 來来 時时 會会 後后 種种 員员 訊讯 顯显 須须 將将 請请 問问 覆复 蓋盖 鎖锁 閉闭 軟软 電电 話话 擔担 錢钱 補补 歲岁 齡龄 僅仅 戶户 購购 賣卖 賠赔 償偿 護护 華华 協协 議议 辦办 務务 團团 圖图 廣广 應应 學学 記记 讀读 寫写 處处 導导 領领 確确 標标 維维 運运 續续 連连 結结 構构 機机 術术 觀观 經经 濟济 約约 隊队 現现 報报 徵征 繕缮 發发 儲储 備备 週周 進进 願愿 書书 極极 愛爱 簡简 緻致 隨随 讓让 並并 亞亚 權权 範范 圍围 異异 當当 級级 達达 滿满 準准 終终 劃划 責责 專专 銷销 長长 門门 閱阅 顧顾 聲声 證证 驗验 轉转 這这 過过 邊边 遠远 適适 遲迟 裡里 裏里 積积 稅税 稱称 窮穷 給给 絡络 統统 綜综 縮缩 績绩 義义 習习 聯联 聽听 職职 腦脑 臨临 興兴 藥药 獨独 鬆松 變变 買买 賬账 質质 賽赛 趨趋 輕轻 農农 鄉乡 銀银 鑑鉴 陰阴 隱隐 雙双 難难 順顺 頁页 題题 顏颜 風风 養养 館馆 驚惊 鬥斗 鮮鲜 麼么 齊齐 龍龙 內内 嚴严 勞劳 勵励 區区 卻却 參参 寶宝 屬属 帶带 幫帮 廳厅 彙汇 擴扩 損损 搶抢 擬拟 擁拥 敵敌 於于 暫暂 東东 棄弃 歷历 歸归 殘残 氣气 決决 況况 淨净 滅灭 無无 爲为 狀状 獎奖 環环 畫画 盡尽 監监 禮礼 競竞 筆笔 節节 紀纪 紅红 純纯 紙纸 細细 織织 絕绝 絲丝 繼继 羅罗 聖圣 聞闻 脅胁 腳脚 膽胆 臺台 舉举 艱艰 莊庄 藝艺 虛虚 衛卫 裝装 見见 視视 覺觉 觸触 訂订 討讨 訓训 託托 設设 許许 評评 詞词 試试 詳详 誠诚 誤误 誰谁 課课 調调 談谈 諸诸 謀谋 謝谢 識识 讚赞 貝贝 負负 財财 貢贡 貧贫 販贩 貪贪 貴贵 貸贷 貿贸 賀贺 賓宾 賞赏 賴赖 趕赶 跡迹 車车 軌轨 軍军 輛辆 輪轮 辭辞 遞递 遷迁 遺遗 邁迈 鄰邻 醫医 釋释 針针 鈔钞 鈴铃 銅铜 鋼钢 錄录 錯错 鍵键 鏡镜 鐘钟 鐵铁 閒闲 闊阔 陣阵 陸陆 雖虽 頭头 飛飞 飲饮 餘余 馬马 髮发 魚鱼 鳥鸟 麥麦 黃黄 黨党').split(/\s+/).filter(p => p.length === 2);
   const FBMAP = {};
   FB.forEach(p => { FBMAP[p[0]] = p[1]; });
   let occ = null;
@@ -876,7 +881,7 @@
     const pctTxt = P ? (totDed / P * 100).toFixed(2) + '%' : '—';
 
     return { prod, t, P, levy, unit, base, ext, total, years, lifelong, rows, disp, totOrig, totDed, totNet: totOrig - totDed,
-      baseAmt, extAmt, lifeAmt, otherAmt, couponAmt, couponTag, cInfo, cManual, useC, useX, oP, pctTxt, upfrontMode: s.mode === 'upfront', hints, warns, period, pre, summary: lines.join('\n') };
+      baseAmt, extAmt, lifeAmt, otherAmt, couponAmt, couponTag, cInfo, cManual, useC, useX, oP, pctTxt, upfrontNet: pre ? pre.upfront - couponAmt : 0, upfrontMode: s.mode === 'upfront', hints, warns, period, pre, summary: lines.join('\n') };
   }
 
   function tableRows(c, p) {
@@ -976,7 +981,7 @@
       card(1, '總優惠金額', cur + f0(c.totDed), '各項優惠合計') +
       card(1, '總優惠百分比', c.pctTxt, '總優惠 ÷ 保費金額') +
       card(0, c.lifelong ? '首5年實繳總額' : '實繳總額', cur + f2(c.totNet), '總原保費 ' + cur + f2(c.totOrig) + ' − 總優惠') +
-      (c.pre ? card(0, '投保時一次性支付', cur + f0(c.pre.upfront), '保費，未計徵費及優惠') : '') + '</div>';
+      (c.pre ? card(0, '投保時一次性支付', cur + f0(c.upfrontNet), '保費' + (c.couponAmt ? ' − 現金券 ' + cur + f0(c.couponAmt) : '') + '，未計徵費及其他優惠') : '') + '</div>';
 
     const notes = [];
     if (c.period) notes.push(['推廣期', '', c.period.replace(/推廣期/g, '')]);
@@ -1028,11 +1033,11 @@
   }
 
   function renderCmp() {
-    let h = '<thead><tr>' + CH.map((x, k) => '<th' + (k === 1 ? ' class="l"' : k === 5 ? ' class="y"' : '') + '>' + x + '</th>').join('') + '</tr></thead><tbody>';
+    let h = '<thead><tr>' + CH.map((x, k) => '<th' + (k === 1 ? ' class="l"' : k >= 5 ? ' class="y"' : '') + '>' + x + '</th>').join('') + '</tr></thead><tbody>';
     if (!plans.length) h += '<tr><td colspan="7" class="none">新增方案後，這裡會並排比較各方案的保費和優惠</td></tr>';
     cmpRows().forEach(r => {
       h += '<tr><td class="yr"><span>' + esc(r[0]) + '</span></td><td class="l">' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + esc(r[3]) +
-        '</td><td class="ded">' + esc(r[4]) + '</td><td class="pay">' + esc(r[5]) + '</td><td class="pc">' + esc(r[6]) + '</td></tr>';
+        '</td><td class="ded">' + esc(r[4]) + '</td><td class="pay">' + esc(r[5]) + '</td><td class="pay pc">' + esc(r[6]) + '</td></tr>';
     });
     $('cmp').innerHTML = h + '</tbody>';
     eqRows($('cmpSec'));
@@ -1410,7 +1415,7 @@
     line('總優惠百分比', c => c.pctTxt, { bold: true, fill: XC.soft });
     line('總原保費（包括保費徵費）', c => r2(c.totOrig), { fmt: F.f2 });
     line('實繳總額', c => r2(c.totNet), { fmt: F.f2, bold: true, fill: XC.pay, color: XC.payTxt });
-    line('投保時一次性支付（保費，未計徵費及優惠）', c => c.pre ? c.pre.upfront : '—', { fmt: F.f0 });
+    line('投保時一次性支付（保費，已扣減現金券，未計徵費）', c => c.pre ? c.upfrontNet : '—', { fmt: F.f0 });
     r++;
     const notes = [];
     if (cs.some(c => c.lifelong)) notes.push('＊ 終身或每年續保的計劃，總原保費及實繳總額按首5年計算。');
@@ -1447,7 +1452,7 @@
     info('繳費安排', xPay(c));
     if (c.pre) {
       info('預繳保證年利率', c.pre.rate + '%');
-      info('投保時一次性支付（保費，未計徵費及優惠）', c.pre.upfront, F.f0);
+      info('投保時一次性支付（保費，已扣減現金券，未計徵費）', c.upfrontNet, F.f0);
     }
     const per = c.warns.concat(c.period ? [c.period] : []).join('；');
     if (per) info('推廣期', per);
@@ -1528,7 +1533,7 @@
   function pPlanBlocks(p, c) {
     const B = [];
     const cards = [['總優惠金額', cur + f0(c.totDed), 1], ['總優惠百分比', c.pctTxt, 1], [c.lifelong ? '首5年實繳總額' : '實繳總額', cur + f2(c.totNet)]];
-    if (c.pre) cards.push(['投保時一次性支付（保費）', cur + f0(c.pre.upfront)]);
+    if (c.pre) cards.push(['投保時一次性支付（已扣減現金券）', cur + f0(c.upfrontNet)]);
     B.push('<div class="pp-cards">' + cards.map(q => '<div class="' + (q[2] ? 'hi' : '') + '"><small>' + q[0] + '</small><b>' + esc(q[1]) + '</b></div>').join('') + '</div>');
 
     const info = [['產品', c.prod.name, 1], ['保費繳付期', c.t.term], ['保單貨幣', (CUR_NAME[cur] || cur) + '（' + cur + '）']];
@@ -1586,7 +1591,7 @@
       ['總優惠百分比', c => c.pctTxt, 'tot'],
       ['總原保費（包括保費徵費）', c => m2(c.totOrig)],
       ['實繳總額', c => m2(c.totNet), 'pay'],
-      ['投保時一次性支付（保費）', c => c.pre ? m0(c.pre.upfront) : '—']
+      ['投保時一次性支付（已扣減現金券）', c => c.pre ? m0(c.upfrontNet) : '—']
     ];
     for (let a = 0; a < plans.length; a += N) {
       const idx = plans.slice(a, a + N).map((_, k) => a + k);
