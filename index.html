@@ -398,6 +398,9 @@
     .tbl td.pay,.tbl tbody tr.tot td.pay{overflow:hidden;text-overflow:clip}
     .tbl td.ded{vertical-align:middle}
     .tbl td.ded .it{display:flex;align-items:center;justify-content:center}
+
+    /* ===== 貨幣選擇（國旗＋名稱＋縮寫＋符號） ===== */
+    #cur{width:auto;min-width:250px;max-width:100%;font-weight:600}
   </style>
   </head>
   <body>
@@ -414,7 +417,7 @@
       <div id="loadMsg" class="warn" style="display:none"></div>
       <div class="bar" style="margin:0">
         <label>貨幣</label>
-        <select id="cur" style="width:110px"></select>
+        <select id="cur"></select>
         <button class="btn add" id="addPlan"><i>+</i>新增方案</button>
       </div>
       <div class="guide">
@@ -495,9 +498,10 @@
     ['匯出', '导出'], ['匯入', '导入'], ['貼上', '粘贴'], ['套用', '应用'], ['下載', '下载'], ['重新整理', '刷新'],
     ['程式碼', '代码'], ['程式', '程序'], ['軟件', '软件'], ['網絡', '网络'], ['載入', '加载'], ['設定', '设置'],
     ['繕發', '缮发'], ['繳費', '缴费'], ['繳付', '缴付'], ['實繳', '实缴'], ['預繳', '预缴'], ['保費徵費', '保费征费'], ['徵費', '征费'],
-    ['保單', '保单'], ['週年', '周年'], ['回贈', '回赠'], ['危疾', '危疾'], ['長按', '长按'], ['手動', '手动']
+    ['保單', '保单'], ['週年', '周年'], ['回贈', '回赠'], ['危疾', '危疾'], ['長按', '长按'], ['手動', '手动'],
+    ['澳門幣', '澳门币'], ['新加坡元', '新加坡元'], ['英鎊', '英镑'], ['歐元', '欧元'], ['加元', '加元'], ['澳元', '澳元'], ['人民幣', '人民币']
   ];
-  const FB = ('優优 計计 費费 險险 產产 繳缴 實实 總总 額额 項项 單单 貨货 幣币 擇择 輸输 選选 開开 啟启 點点 擊击 貼贴 匯汇 複复 製制 檔档 規规 則则 還还 載载 資资 號号 網网 間间 係系 預预 贈赠 該该 據据 對对 說说 組组 認认 類类 個个 價价 條条 覽览 體体 關关 與与 為为 樣样 來来 時时 會会 後后 種种 員员 訊讯 顯显 須须 將将 請请 問问 覆复 蓋盖 鎖锁 閉闭 軟软 電电 話话 擔担 錢钱 補补 歲岁 齡龄 僅仅 戶户 購购 賣卖 賠赔 償偿 護护 華华 協协 議议 辦办 務务 團团 圖图 廣广 應应 學学 記记 讀读 寫写 處处 導导 領领 確确 標标 維维 運运 續续 連连 結结 構构 機机 術术 觀观 經经 濟济 約约 隊队 現现 報报 徵征 繕缮 發发 儲储 備备 週周 進进 願愿 書书 極极 愛爱 簡简 緻致 隨随 讓让 並并 亞亚 權权 範范 圍围 異异 當当 級级 達达 滿满 準准 終终 劃划 責责 專专 銷销 長长 門门 閱阅 顧顾 聲声 證证 驗验 轉转 這这 過过 邊边 遠远 適适 遲迟 裡里 裏里 積积 稅税 稱称 窮穷 給给 絡络 統统 綜综 縮缩 績绩 義义 習习 聯联 聽听 職职 腦脑 臨临 興兴 藥药 獨独 鬆松 變变 買买 賬账 質质 賽赛 趨趋 輕轻 農农 鄉乡 銀银 鑑鉴 陰阴 隱隐 雙双 難难 順顺 頁页 題题 顏颜 風风 養养 館馆 驚惊 鬥斗 鮮鲜 麼么 齊齐 龍龙 內内 嚴严 勞劳 勵励 區区 卻却 參参 寶宝 屬属 帶带 幫帮 廳厅 彙汇 擴扩 損损 搶抢 擬拟 擁拥 敵敌 於于 暫暂 東东 棄弃 歷历 歸归 殘残 氣气 決决 況况 淨净 滅灭 無无 爲为 狀状 獎奖 環环 畫画 盡尽 監监 禮礼 競竞 筆笔 節节 紀纪 紅红 純纯 紙纸 細细 織织 絕绝 絲丝 繼继 羅罗 聖圣 聞闻 脅胁 腳脚 膽胆 臺台 舉举 艱艰 莊庄 藝艺 虛虚 衛卫 裝装 見见 視视 覺觉 觸触 訂订 討讨 訓训 託托 設设 許许 評评 詞词 試试 詳详 誠诚 誤误 誰谁 課课 調调 談谈 諸诸 謀谋 謝谢 識识 讚赞 貝贝 負负 財财 貢贡 貧贫 販贩 貪贪 貴贵 貸贷 貿贸 賀贺 賓宾 賞赏 賴赖 趕赶 跡迹 車车 軌轨 軍军 輛辆 輪轮 辭辞 遞递 遷迁 遺遗 邁迈 鄰邻 醫医 釋释 針针 鈔钞 鈴铃 銅铜 鋼钢 錄录 錯错 鍵键 鏡镜 鐘钟 鐵铁 閒闲 闊阔 陣阵 陸陆 雖虽 頭头 飛飞 飲饮 餘余 馬马 髮发 魚鱼 鳥鸟 麥麦 黃黄 黨党').split(/\s+/).filter(p => p.length === 2);
+  const FB = ('優优 計计 費费 險险 產产 繳缴 實实 總总 額额 項项 單单 貨货 幣币 擇择 輸输 選选 開开 啟启 點点 擊击 貼贴 匯汇 複复 製制 檔档 規规 則则 還还 載载 資资 號号 網网 間间 係系 預预 贈赠 該该 據据 對对 說说 組组 認认 類类 個个 價价 條条 覽览 體体 關关 與与 為为 樣样 來来 時时 會会 後后 種种 員员 訊讯 顯显 須须 將将 請请 問问 覆复 蓋盖 鎖锁 閉闭 軟软 電电 話话 擔担 錢钱 補补 歲岁 齡龄 僅仅 戶户 購购 賣卖 賠赔 償偿 護护 華华 協协 議议 辦办 務务 團团 圖图 廣广 應应 學学 記记 讀读 寫写 處处 導导 領领 確确 標标 維维 運运 續续 連连 結结 構构 機机 術术 觀观 經经 濟济 約约 隊队 現现 報报 徵征 繕缮 發发 儲储 備备 週周 進进 願愿 書书 極极 愛爱 簡简 緻致 隨随 讓让 並并 亞亚 權权 範范 圍围 異异 當当 級级 達达 滿满 準准 終终 劃划 責责 專专 銷销 長长 門门 閱阅 顧顾 聲声 證证 驗验 轉转 這这 過过 邊边 遠远 適适 遲迟 裡里 裏里 積积 稅税 稱称 窮穷 給给 絡络 統统 綜综 縮缩 績绩 義义 習习 聯联 聽听 職职 腦脑 臨临 興兴 藥药 獨独 鬆松 變变 買买 賬账 質质 賽赛 趨趋 輕轻 農农 鄉乡 銀银 鑑鉴 陰阴 隱隐 雙双 難难 順顺 頁页 題题 顏颜 風风 養养 館馆 驚惊 鬥斗 鮮鲜 麼么 齊齐 龍龙 內内 嚴严 勞劳 勵励 區区 卻却 參参 寶宝 屬属 帶带 幫帮 廳厅 彙汇 擴扩 損损 搶抢 擬拟 擁拥 敵敌 於于 暫暂 東东 棄弃 歷历 歸归 殘残 氣气 決决 況况 淨净 滅灭 無无 爲为 狀状 獎奖 環环 畫画 盡尽 監监 禮礼 競竞 筆笔 節节 紀纪 紅红 純纯 紙纸 細细 織织 絕绝 絲丝 繼继 羅罗 聖圣 聞闻 脅胁 腳脚 膽胆 臺台 舉举 艱艰 莊庄 藝艺 虛虚 衛卫 裝装 見见 視视 覺觉 觸触 訂订 討讨 訓训 託托 設设 許许 評评 詞词 試试 詳详 誠诚 誤误 誰谁 課课 調调 談谈 諸诸 謀谋 謝谢 識识 讚赞 貝贝 負负 財财 貢贡 貧贫 販贩 貪贪 貴贵 貸贷 貿贸 賀贺 賓宾 賞赏 賴赖 趕赶 跡迹 車车 軌轨 軍军 輛辆 輪轮 辭辞 遞递 遷迁 遺遗 邁迈 鄰邻 醫医 釋释 針针 鈔钞 鈴铃 銅铜 鋼钢 錄录 錯错 鍵键 鏡镜 鐘钟 鐵铁 閒闲 闊阔 陣阵 陸陆 雖虽 頭头 飛飞 飲饮 餘余 馬马 髮发 魚鱼 鳥鸟 麥麦 黃黄 黨党 鎊镑').split(/\s+/).filter(p => p.length === 2);
   const FBMAP = {};
   FB.forEach(p => { FBMAP[p[0]] = p[1]; });
   let occ = null;
@@ -537,9 +541,10 @@
     if (n.nodeValue !== out) n.nodeValue = out;
     n.__s = out;
   }
+  const ATTRS = ['placeholder', 'title'];
   function cvAttr(el) {
     if (!el || el.nodeType !== 1 || el.closest(SKIP)) return;
-    ['placeholder', 'title'].forEach(a => {
+    ATTRS.forEach(a => {
       if (!el.hasAttribute(a)) return;
       el.__ao = el.__ao || {}; el.__as = el.__as || {};
       const v = el.getAttribute(a);
@@ -577,7 +582,26 @@
   const _alert = window.alert.bind(window);
   window.alert = m => _alert(cv(m));
 
-  const CUR_NAME = { 'US$': '美元', 'HK$': '港元' };
+  // ---------- 貨幣資料（k = 金額前綴，也是規則檔內的貨幣代號；fx = 內部參考匯率：1 美元兌多少該貨幣，只用作計算分級門檻，畫面不顯示） ----------
+  const CURS = [
+    { k: 'HK$',  code: 'HKD', flag: '🇭🇰', sym: 'HK$',  name: '港元',     fx: 7.5 },
+    { k: 'RMB',  code: 'RMB', flag: '🇨🇳', sym: '¥',    name: '人民幣',   fx: 7.2 },
+    { k: 'S$',   code: 'SGD', flag: '🇸🇬', sym: 'S$',   name: '新加坡元', fx: 1.35 },
+    { k: 'MOP$', code: 'MOP', flag: '🇲🇴', sym: 'MOP$', name: '澳門幣',   fx: 8.0 },
+    { k: 'US$',  code: 'USD', flag: '🇺🇸', sym: 'US$',  name: '美元',     fx: 1 },
+    { k: '£',    code: 'GBP', flag: '🇬🇧', sym: '£',    name: '英鎊',     fx: 0.78 },
+    { k: '€',    code: 'EUR', flag: '🇪🇺', sym: '€',    name: '歐元',     fx: 0.92 },
+    { k: 'C$',   code: 'CAD', flag: '🇨🇦', sym: 'C$',   name: '加元',     fx: 1.37 },
+    { k: 'A$',   code: 'AUD', flag: '🇦🇺', sym: 'A$',   name: '澳元',     fx: 1.52 }
+  ];
+  const CUR_META = {}, CUR_NAME = {}, DEF_FX = {};
+  CURS.forEach(c => { CUR_META[c.k] = c; CUR_NAME[c.k] = c.name; DEF_FX[c.k] = c.fx; });
+  const curLabel = k => { const m = CUR_META[k]; return m ? m.name + '（' + m.code + '）' : k; };
+  // 匯率：先用規則檔 fx，沒有就用上面的參考匯率
+  const fxOf = k => { const v = (R.fx || {})[k]; return v > 0 ? v : (DEF_FX[k] || 1); };
+  // 上限類設定（如徵費上限）：沒有該貨幣的數字時，按美元上限乘匯率推算
+  const capOf = m => { m = m || {}; if (m[cur] != null) return m[cur]; return m['US$'] != null ? m['US$'] * fxOf(cur) : 0; };
+
   const NUMS = '一二三四五六七八九十';
   const TH = ['保單年度', '原保費（包括保費徵費）', '優惠／回贈詳情', '扣減金額（整數）', '實繳保費'];
   const CH = ['方案', '產品', '保費金額', '總原保費', '總優惠', '實繳總額', '總優惠百分比'];
@@ -632,7 +656,7 @@
 
   const DEFAULT_RULES = {
     version: 'AIA 同心友您推廣活動（2026年第四季）',
-    fx: { 'US$': 1, 'HK$': 7.5 },
+    fx: Object.assign({}, DEF_FX),
     levy: { rate: 0.001, cap: { 'US$': 12.84, 'HK$': 100 } },
     coupon: {
       version: '2026 電子保費現金券',
@@ -733,6 +757,8 @@
 
   // ---------- 電子保費現金券 ----------
   const hasCoupon = () => !!(R.coupon && Array.isArray(R.coupon.types) && R.coupon.types.length);
+  // 現金券規則內有目前貨幣的面值和門檻時，才能自動計算
+  const couponOK = () => hasCoupon() && R.coupon.types.some(t => ((t.value || {})[cur]) > 0 && ((t.per || {})[cur]) > 0);
   function couponMax(p, ap) {
     const cp = R.coupon, pid = getProd(p).id, cap = (cp.cap || {})[cur] || Infinity;
     let rem = ap, amt = 0;
@@ -752,6 +778,7 @@
     if (!c.useC || c.cManual || !hasCoupon()) return '';
     const mute = s => '<span class="cpc off">' + s + '</span>';
     if (c.useX) return mute('未能自動計算，請輸入金額');
+    if (!couponOK()) return mute('此貨幣未能自動計算，請輸入金額');
     if (!c.cInfo) return '';
     const h = R.coupon.types.map((t, k) => {
       const q = c.cInfo.max.n[k]; if (!q) return '';
@@ -764,7 +791,7 @@
   // ---------- 計算 ----------
   function calc(p) {
     const prod = getProd(p), t = getTerm(p);
-    const P = num(p.prem), fx = R.fx[cur] || 1, usd = P / fx;
+    const P = num(p.prem), fx = fxOf(cur), usd = P / fx;
     const unit = t.unit === 'm' ? '個月' : '%';
     const useX = !!(t.xp && p.xp);
     let ti = -1;
@@ -780,7 +807,7 @@
     ext = total - base;
 
     const lifelong = !t.years, years = t.years || 5;
-    const levy = String(p.levy).trim() !== '' ? num(p.levy) : Math.min(P * R.levy.rate, (R.levy.cap[cur] || 0));
+    const levy = String(p.levy).trim() !== '' ? num(p.levy) : Math.min(P * R.levy.rate, capOf(R.levy.cap));
     const rows = [], sum = [];
     for (let y = 1; y <= years; y++) rows.push({ y, orig: P + levy, items: [] });
     const add = (y, label, amt, g, pre) => {
@@ -800,7 +827,7 @@
     const noC = !!(t.noCoupon || prod.noCoupon);
     const up = s.mode === 'upfront', useC = p.useC !== false && !noC, cManual = useC && String(p.coupon).trim() !== '', hasC = hasCoupon();
     let cInfo = null;
-    if (useC && hasC && !cManual && P > 0 && !useX) {
+    if (useC && hasC && !cManual && P > 0 && !useX && couponOK()) {
       const ap = up ? (P - val(total) - P * num(p.oPct) / 100) * (R.coupon.spFactor || 0.1) : P;
       cInfo = { ap, max: couponMax(p, ap) };
     }
@@ -1036,10 +1063,10 @@
       inp.placeholder = val == null ? (ph || '') : val;
       if (b) { b.textContent = manual ? '手動輸入' : '自動計算'; b.classList.toggle('man', manual); b.style.display = (manual || val != null) ? '' : 'none'; }
     };
-    const canC = hasCoupon() && !c.useX;
-    setAuto('levy', f2(Math.min(c.P * R.levy.rate, R.levy.cap[cur] || 0)));
+    const canC = hasCoupon() && !c.useX && couponOK();
+    setAuto('levy', f2(Math.min(c.P * R.levy.rate, capOf(R.levy.cap))));
     setAuto('coupon', canC ? f0(c.couponAmt) : null, hasCoupon() ? '請手動輸入' : '0');
-    if (p.prepay && prepayOK(p)) setAuto('preR', String(tierRate(prepayOpt(p).tiers, c.P / (R.fx[cur] || 1))));
+    if (p.prepay && prepayOK(p)) setAuto('preR', String(tierRate(prepayOpt(p).tiers, c.P / fxOf(cur))));
     const rc = $('ofc' + i), ro = $('ofo' + i), cp = $('cps' + i);
     if (rc) rc.classList.toggle('on', c.useC && c.couponAmt > 0);
     if (ro) ro.classList.toggle('on', num(p.oPct) > 0);
@@ -1147,9 +1174,9 @@
     $('ver').innerHTML = m('保費回贈', esc(R.version || '未命名')) +
       (R.prepay ? m('預繳優惠', esc(R.prepay.version || '未命名')) : m('預繳優惠', '沒有')) +
       (hasCoupon() ? m('現金券', esc(R.coupon.version || '未命名')) : m('現金券', '沒有（需手動輸入金額）'));
-    const keys = Object.keys(R.fx || { 'US$': 1 });
-    if (!keys.includes(cur)) cur = keys[0];
-    $('cur').innerHTML = keys.map(k => '<option' + (k === cur ? ' selected' : '') + '>' + esc(k) + '</option>').join('');
+    if (!CUR_META[cur]) cur = 'US$';
+    $('cur').innerHTML = CURS.map(c => '<option value="' + esc(c.k) + '"' + (c.k === cur ? ' selected' : '') + '>' +
+      c.flag + ' ' + c.name + ' ' + c.code + '（' + esc(c.sym) + '）</option>').join('');
     $('rulesTxt').value = JSON.stringify(R, null, 1);
   }
 
@@ -1285,7 +1312,7 @@
       throw new Error('預繳規則格式不正確');
     if (obj.coupon && (!Array.isArray(obj.coupon.types) || obj.coupon.types.some(x => !x || !x.name || !x.value || !x.per)))
       throw new Error('現金券規則格式不正確');
-    if (!obj.fx) obj.fx = { 'US$': 1 };
+    if (!obj.fx) obj.fx = Object.assign({}, DEF_FX);
     if (!obj.levy) obj.levy = { rate: 0, cap: {} };
     if (!obj.levy.cap) obj.levy.cap = {};
     R = obj;
@@ -1399,6 +1426,7 @@
     const W = 34 + 28 * plans.length;
     xCell(ws, 1, 1, last, '保費優惠方案對比', { bold: true, size: 16, color: XC.white, fill: XC.navy, noBorder: true });
     ws.getRow(1).height = 36;
+    xCell(ws, 2, 1, last, '保單貨幣：' + curLabel(cur) + '（' + (CUR_META[cur] ? CUR_META[cur].sym : cur) + '）', { size: 10, color: XC.mut, align: 'left', noBorder: true });
     let r = 4;
     xCell(ws, r, 1, 1, '項目', XHEAD);
     let hh = 26;
@@ -1459,7 +1487,7 @@
     sec('一、保單資料');
     info('產品', c.prod.name);
     info('保費繳付期', c.t.term);
-    info('保單貨幣', (CUR_NAME[cur] || cur) + '（' + cur + '）');
+    info('保單貨幣', curLabel(cur) + '（' + (CUR_META[cur] ? CUR_META[cur].sym : cur) + '）');
     if (p.sd && addYears(p.sd, 0)) info('保單生效日期', effTxt(p));
     info('保費金額', c.P, F.f2);
     info('每年保費徵費', r2(c.levy), F.f2);
@@ -1550,7 +1578,7 @@
     if (c.pre) cards.push(['投保時一次性支付（已扣減現金券）', cur + f0(c.upfrontNet)]);
     B.push('<div class="pp-cards">' + cards.map(q => '<div class="' + (q[2] ? 'hi' : '') + '"><small>' + q[0] + '</small><b>' + esc(q[1]) + '</b></div>').join('') + '</div>');
 
-    const info = [['產品', c.prod.name, 1], ['保費繳付期', c.t.term], ['保單貨幣', (CUR_NAME[cur] || cur) + '（' + cur + '）']];
+    const info = [['產品', c.prod.name, 1], ['保費繳付期', c.t.term], ['保單貨幣', curLabel(cur) + '（' + (CUR_META[cur] ? CUR_META[cur].sym : cur) + '）']];
     if (p.sd && addYears(p.sd, 0)) info.push(['保單生效日期', effTxt(p)]);
     info.push(['保費金額', cur + f2(c.P)], ['每年保費徵費', cur + f2(c.levy)], ['繳費安排', xPay(c)]);
     if (c.pre) info.push(['預繳保證年利率', c.pre.rate + '%']);
@@ -1635,7 +1663,7 @@
   }
 
   const pPage = p => cvHtml('<div class="pp' + (p.ls ? ' ls' : '') + '"><div class="pp-head"><div class="pp-hl"><div class="pp-eye">保費優惠方案 · PREMIUM OFFER</div><div class="pp-title">' + esc(p.title) + '</div>' +
-    (p.sub ? '<div class="pp-subt">' + esc(p.sub) + '</div>' : '') + '</div><div class="pp-date"><small>保單貨幣</small><b>' + esc((CUR_NAME[cur] || cur) + '（' + cur + '）') + '</b>' +
+    (p.sub ? '<div class="pp-subt">' + esc(p.sub) + '</div>' : '') + '</div><div class="pp-date"><small>保單貨幣</small><b>' + esc(curLabel(cur) + '（' + (CUR_META[cur] ? CUR_META[cur].sym : cur) + '）') + '</b>' +
     (p.eff ? '<small>保單生效日期</small><b>' + esc(p.eff) + '</b>' : '') + '</div></div>' +
     '<div class="pp-gold"></div><div class="pp-body">' + p.body + '</div><div class="pp-foot"><span>＊' + DISCLAIMER + '<br>優惠規則：' + esc(verTxt()) + '</span></div></div>');
 
