@@ -2,7 +2,7 @@
   <html lang="zh-HK">
   <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0c1322">
   <title>保費優惠計算器</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -401,6 +401,133 @@
 
     /* ===== 貨幣選擇（國旗＋名稱＋縮寫＋符號） ===== */
     #cur{width:auto;min-width:250px;max-width:100%;font-weight:600}
+
+    /* ===================== 響應式優化 ===================== */
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{overflow-x:hidden}
+    img,svg,video{max-width:100%;height:auto}
+    .scroll{-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;max-width:100%}
+    .nav{padding-top:max(5px,env(safe-area-inset-top))}
+    .chips{scrollbar-width:none}
+    .chips::-webkit-scrollbar{display:none}
+    footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+
+    /* ---------- 平板及手機：表格改為可橫向滑動，並固定最小闊度 ---------- */
+    @media(max-width:900px){
+      .tbl:not(#cmp){min-width:640px!important}
+      .tbl.hd6{min-width:780px!important}
+      #cmp{min-width:760px!important}
+      .bdt{min-width:0!important}
+
+      /* 第一欄（年份／方案名）橫向滑動時固定在左邊 */
+      .scroll .tbl th:first-child,
+      .scroll .tbl td:first-child{position:sticky;left:0;z-index:2}
+      .scroll .tbl tbody td:first-child{background:#fff}
+      .scroll .tbl tbody tr:nth-child(even) td:first-child{background:#fafbfd}
+      .scroll .tbl tbody tr.tot td:first-child{background:#fdf3df}
+      .scroll .tbl td:first-child{box-shadow:2px 0 4px rgba(20,26,46,.06)}
+      .scroll .tbl tbody tr:not(.tot):hover td:first-child{box-shadow:2px 0 4px rgba(20,26,46,.06)}
+    }
+
+    /* ---------- 手機 ---------- */
+    @media(max-width:600px){
+      /* 頁首：語言切換不再蓋住標題 */
+      header{padding:16px 16px 84px}
+      header::before{right:-260px;top:-340px}
+      .lang{position:static;width:max-content;margin:0 0 14px auto}
+      header h1{font-size:28px}
+      .metas{flex-direction:column;gap:0;font-size:11.5px;line-height:1.7}
+      main{padding:0 10px 16px;margin-top:-56px}
+
+      /* 卡片 */
+      section{padding:16px 14px;border-radius:16px;margin-bottom:16px}
+      .step{margin:22px -14px 14px;padding:10px 14px}
+      .chead{gap:8px}
+      .chead h2{flex:1 1 100%}
+      .chead .pname{flex:1 1 0;min-width:0}
+      .chead .btn{padding:7px 10px}
+
+      /* 頂部：貨幣及新增按鈕佔滿一行 */
+      #cur{width:100%;min-width:0}
+      .bar{gap:8px}
+      .bar>label{flex:1 1 100%;margin-bottom:-4px}
+      .btn.add{width:100%;justify-content:center}
+      .guide{gap:8px 10px;font-size:12.5px}
+      .guide span+span::before{display:none}
+
+      /* 表單：單欄，字體 16px 避免 iPhone 自動放大 */
+      .grid{grid-template-columns:1fr;gap:12px}
+      input[type=text],input[type=date],select,textarea{font-size:16px;padding:11px 12px}
+      input[type=date]{min-height:46px}
+      .in input.auto-in::placeholder{font-size:16px}
+      input.pname{font-size:18px}
+      .btn{min-height:40px}
+      .btn.sm{min-height:36px}
+
+      /* 優惠選項 */
+      .offer{padding:12px;gap:8px 10px}
+      .offer .ot,.offer .oc,.offer .ckl{flex:1 1 100%;max-width:none}
+      .offer>.btag{margin-left:28px}
+      .offer.sub{margin-left:0}
+      .in.two input.pc2{flex:0 0 72px}
+      .offer input[type=checkbox]{width:22px;height:22px}
+
+      /* KPI 卡片：兩欄，金額可換行 */
+      .cards{grid-template-columns:1fr 1fr;gap:8px}
+      .card{padding:12px;min-height:0}
+      .card b{font-size:16px;white-space:normal!important;overflow-wrap:anywhere!important}
+      .card em{font-size:11px}
+      .card.hi::after{width:70px;height:70px;right:-26px;top:-26px;border-width:12px}
+
+      /* 提示 */
+      .notes div{flex-direction:column;gap:4px;align-items:flex-start}
+      .nt{min-width:0}
+
+      /* 優惠明細表：三欄自動縮窄，標籤可換行 */
+      .bd-h,.th-bar{flex-wrap:wrap}
+      .bdt th{font-size:13px;padding:10px 6px;letter-spacing:.02em}
+      .bdt th:first-child,.bdt td:first-child{padding-left:12px}
+      .bdt th:last-child,.bdt td:last-child{padding-right:12px}
+      .bdt td{padding:10px 6px;height:auto}
+      .bdt td.bname{font-size:13px;width:38%}
+      .bdt td.bname::before{margin-right:6px}
+      .bdt td.bt{width:32%}
+      .bdt td.bamt{width:30%;font-size:14px}
+      .bdt tbody tr.btot td.bamt{font-size:16px}
+      .bdt td.bt .btag{white-space:normal!important;min-width:0;font-size:12px;padding:3px 8px;line-height:1.4}
+
+      /* 主表格 */
+      .tbl th,.tbl td{padding:9px 8px;font-size:13px}
+      .tbl th{font-size:13px}
+      .tbl td.pay{font-size:14px}
+      .tbl tbody td{height:auto}
+      #cmp th,#cmp td{padding:9px 6px}
+
+      /* 優惠摘要 */
+      .sumtxt{font-size:13.5px;line-height:1.8}
+      .sumbox{padding:12px}
+      textarea{height:200px}
+      details>summary{font-size:15px}
+    }
+
+    /* ---------- 小手機（≤380px） ---------- */
+    @media(max-width:380px){
+      header h1{font-size:25px}
+      .cards{grid-template-columns:1fr}
+      .chip{padding:8px 10px;font-size:13px;max-width:140px}
+      .nav-x .btn{padding:7px 8px;font-size:12px}
+      .bdt td.bname{font-size:12.5px}
+    }
+
+    /* ---------- 橫向手機 ---------- */
+    @media(max-height:480px) and (orientation:landscape){
+      .nav{position:static}
+    }
+
+    /* ---------- 觸控裝置：取消 hover 位移 ---------- */
+    @media(hover:none){
+      .btn:hover{transform:none;filter:none}
+    }
   </style>
   </head>
   <body>
