@@ -9,6 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/opencc-js@1.0.5/dist/umd/full.js"></script>
   <style>
     :root{--navy:#141a2e;--navy2:#252e4d;--gold:#e8a33d;--gold-d:#c47f22;--gold2:#f3cf8a;--bg:#f1f3f8;--line:#e3e7f0;--dash:#bcc5d6;--text:#1b2233;--mut:#6c778c;--pos:#0a8f5b;--neg:#d6453d;--soft:#f6f8fc;
@@ -221,7 +223,6 @@
     .tbl tbody tr.tot td.yr span{background:var(--navy);border-color:var(--navy);color:var(--gold2);letter-spacing:2px}
     .tbl tbody tr.tot td.ded{color:var(--neg)}
     .tbl tbody tr.tot td.pay{background:#fdefd3;color:#7a5312;font-size:17px}
-    /* 每個優惠項目獨立成一塊；項目內的每一行各自換行 */
     .it{display:block;line-height:1.7}
     .it+.it{margin-top:4px}
 
@@ -255,62 +256,53 @@
       .lang button{padding:5px 11px}
     }
 
-    /* ===== PDF 範本（平時放在畫面外；列印時才顯示。直向 794×1123px，橫向 1123×794px） ===== */
+    /* ===== PDF 範本（平時放在畫面外；直向 794×1123px，橫向 1123×794px） ===== */
     #pdfWrap{position:absolute;left:-10000px;top:0}
-    .pp,.pm{font-family:var(--font);line-height:1.45;color:#0f172a}
+    .pp,.pm{font-family:var(--font);line-height:1.5;color:#0f172a}
     .pp{width:794px;height:1123px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
     .pp.ls{width:1123px;height:794px}
     .pm{width:702px}
     .pm.ls{width:1031px}
-    .pb{padding-bottom:14px}
-    .pp-head{height:104px;flex:none;background:linear-gradient(135deg,#0c1322 0%,#1e293b 100%);color:#fff;padding:0 46px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+    .pb{padding-bottom:22px}
+    .pp-head{height:110px;flex:none;background:linear-gradient(135deg,#0c1322 0%,#1e293b 100%);color:#fff;padding:0 46px;display:flex;justify-content:space-between;align-items:center;gap:24px}
     .pp-hl{flex:1;min-width:0}
-    .pp-eye{font-size:10.5px;letter-spacing:3px;color:#fcd34d}
-    .pp-title{font-size:24px;font-weight:700;letter-spacing:1px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pp-subt{font-size:11px;color:#cbd5e1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-    .pp-date{flex:none;text-align:right;border-left:3px solid #f59e0b;padding-left:14px}
-    .pp-date small{display:block;font-size:10.5px;color:#cbd5e1}
-    .pp-date b{display:block;font-size:15px;margin-bottom:3px}
+    .pp-eye{font-size:11.5px;letter-spacing:3px;color:#fcd34d}
+    .pp-title{font-size:30px;font-weight:700;letter-spacing:1px;margin-top:4px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pp-subt{font-size:14px;color:#cbd5e1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pp-date{flex:none;text-align:right;border-left:3px solid #f59e0b;padding-left:16px}
+    .pp-date small{display:block;font-size:12px;color:#cbd5e1}
+    .pp-date b{display:block;font-size:17px}
     .pp-gold{height:5px;flex:none;background:linear-gradient(90deg,#f59e0b,#fcd34d,#f59e0b)}
-    .pp-body{flex:1;padding:16px 46px 0;overflow:hidden}
-    .pp-foot{flex:none;height:44px;margin:0 46px;border-top:1px solid #cbd5e1;display:flex;align-items:center;font-size:9px;color:#64748b;line-height:1.5}
-    .pp-cards{display:flex;gap:8px}
-    .pp-cards div{flex:1;height:66px;border:1px solid #e2e8f0;border-top:3px solid #0f172a;border-radius:8px;background:#f8fafc;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:0 6px}
-    .pp-cards div.hi{background:#fffbeb;border-color:#fcd34d;border-top-color:#b45309}
-    .pp-cards small{font-size:10px;color:#64748b}
-    .pp-cards b{font-size:17px;line-height:1.25;margin-top:2px}
-    .pp-cards .hi b{color:#b45309}
-    .pp-sec{font-size:13.5px;font-weight:700;line-height:22px;border-left:5px solid #f59e0b;padding-left:10px;margin:0 0 8px}
-    .pp-info{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e2e8f0;border-left:1px solid #e2e8f0;font-size:11.5px}
-    .pp-info>div{display:flex;align-items:center;gap:10px;padding:5px 10px;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+    .pp-body{flex:1;padding:26px 46px 0;overflow:hidden}
+    .pp-foot{flex:none;height:48px;margin:0 46px;border-top:1px solid #cbd5e1;display:flex;align-items:center;font-size:10px;color:#64748b;line-height:1.5}
+    .pp-sec{font-size:17px;font-weight:700;line-height:26px;border-left:5px solid #f59e0b;padding-left:12px;margin:0 0 10px}
+    .pp-info{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #e2e8f0;border-left:1px solid #e2e8f0;font-size:14.5px}
+    .pp-info>div{display:flex;align-items:center;gap:12px;padding:9px 14px;border-right:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
     .pp-info>div.w{grid-column:1/3}
-    .pp-info small{flex:none;width:84px;font-size:10.5px;color:#64748b}
+    .pp-info small{flex:none;width:104px;font-size:13px;color:#64748b}
     .pp-info b{font-weight:700}
-    .pp-t{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
-    .pp-t th{background:#1e293b;color:#fff;font-weight:700;font-size:10.5px;padding:6px 8px;text-align:center;border:1px solid #fff;line-height:1.35}
+    .pp-t{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+    .pp-t th{background:#1e293b;color:#fff;font-weight:700;font-size:13px;padding:9px 10px;text-align:center;border:1px solid #fff;line-height:1.4}
     .pp-t th.g{background:#92400e}
-    .pp-t td{padding:5px 8px;text-align:center;border-bottom:1px solid #e2e8f0;line-height:1.5;vertical-align:middle}
+    .pp-t td{padding:8px 10px;text-align:center;border-bottom:1px solid #e2e8f0;line-height:1.55;vertical-align:middle}
     .pp-t tr.z td{background:#f8fafc}
     .pp-t td.l{text-align:left;font-weight:700}
     .pp-t td.r{text-align:right}
     .pp-t td.b{font-weight:700}
-    .pp-t td.dt{white-space:nowrap;font-size:11px}
+    .pp-t td.dt{white-space:nowrap;font-size:13px}
     .pp-t td.d{color:#dc2626;font-weight:700}
     .pp-t td.p{background:#fff7ed;color:#9a3412;font-weight:700}
     .pp-t tr.tot td{background:#fef3c7;font-weight:700;border-top:2px solid #f59e0b}
-    .pp-t tr.tot td.g{color:#b45309;font-size:13.5px}
+    .pp-t tr.tot td.g{color:#b45309;font-size:16.5px}
     .pp-t td.h{background:#f1f5f9;text-align:left;font-weight:700}
     .pp-t tr.tot td.h{background:#fef3c7}
-    .pp-t td small{font-size:10px;color:#64748b;font-weight:400}
-    .pp-tag{display:inline-block;font-size:10.5px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:99px;padding:1px 9px}
+    .pp-t td small{font-size:12px;color:#64748b;font-weight:400}
+    .pp-tag{display:inline-block;font-size:13px;font-weight:700;color:#92400e;background:#fef3c7;border-radius:99px;padding:2px 12px}
     .pp-t tr.tot .pp-tag{background:#fff}
     .pp-t .it+.it{margin-top:3px}
-    .pp-sum{border:1px solid #e2e8f0;border-left:4px solid #f59e0b;border-radius:8px;background:#f8fafc;padding:9px 14px;font-size:11.5px;line-height:1.75}
-    .pp-sum .t{font-weight:700;color:#b45309}
-    .pp-sum .tt{font-weight:700;font-size:13px;margin-top:5px;padding-top:5px;border-top:1.5px dashed #94a3b8}
-    .pp-note{font-size:9.5px;color:#64748b;line-height:1.5;margin-top:6px}
+    .pp-note{font-size:11px;color:#64748b;line-height:1.55;margin-top:8px}
 
-    /* ===== 列印（向量 PDF）：只顯示 #pdfWrap 內的頁面；頁邊距為 0 ===== */
+    /* ===== 列印（後備方式）：只顯示 #pdfWrap 內的頁面；頁邊距為 0 ===== */
     @media print{
       @page{size:A4 portrait;margin:0}
       @page land{size:A4 landscape;margin:0}
@@ -346,7 +338,7 @@
     .bdt td.bname{width:auto}
     .cards{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));align-items:stretch}
     .card{min-height:98px}
-    .pp-t td,.pp-t th,.pp-info b,.pp-sum div{overflow-wrap:break-word}
+    .pp-t td,.pp-t th,.pp-info b{overflow-wrap:break-word}
 
     /* ===== 數字、金額、日期不換行 ===== */
     .tbl td.ded .it,.tbl td.ded,.tbl td.pay,.tbl td.dt,.tbl td.pc,
@@ -357,9 +349,9 @@
     #cmp td:nth-child(3),#cmp td:nth-child(4),#cmp td:nth-child(5),#cmp td:nth-child(6),#cmp td:nth-child(7),
     .tbl td:nth-child(2){white-space:nowrap!important;overflow-wrap:normal!important;word-break:keep-all!important}
     .tbl.hd6 td:nth-child(2),.tbl.hd6 td:nth-child(3){white-space:nowrap!important}
-    .pp-t td.d,.pp-t td.p,.pp-t td.dt,.pp-t td.r,.pp-cards b{white-space:nowrap}
+    .pp-t td.d,.pp-t td.p,.pp-t td.dt,.pp-t td.r{white-space:nowrap}
 
-    /* ===== 專業字體風格：字重收斂、字距適中、數字等寬 ===== */
+    /* ===== 專業字體風格 ===== */
     body{letter-spacing:.01em}
     header h1{font-weight:700;letter-spacing:.06em}
     .eyebrow{font-weight:600;letter-spacing:.32em}
@@ -367,13 +359,13 @@
     h2,.th-bar b,.bd-h span,.sumbox .bar b,.step b{letter-spacing:.04em}
     .bdt td.bamt,.tbl td.pay,.tbl td.yr span,.btag,.tbl tbody tr.tot td,.card.hi b,.cpc,.cpc b,.bdt tr.btot td.bname{font-weight:700}
     .bdt th,.tbl th{font-weight:600;letter-spacing:.08em}
-    .card b,.bdt td.bamt,.tbl td.pay,.tbl td.ded,.tbl td.dt,.pp-t,.pp-cards b{font-feature-settings:"tnum" 1,"lnum" 1}
+    .card b,.bdt td.bamt,.tbl td.pay,.tbl td.ded,.tbl td.dt,.pp-t{font-feature-settings:"tnum" 1,"lnum" 1}
     .card b{letter-spacing:0}
     .sumtxt{line-height:1.85}
     label{font-weight:500;letter-spacing:.02em}
     .hint,.card em,.card small,.offer .ot>small,.step small{letter-spacing:.02em}
 
-    /* ===== 方案比較：產品名可換行、表頭不換行、總優惠百分比突出 ===== */
+    /* ===== 方案比較 ===== */
     #cmp{min-width:780px!important}
     #cmp th{white-space:nowrap!important;padding:12px 8px;letter-spacing:.02em;font-size:14px}
     #cmp td.l{white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;text-align:left;line-height:1.6}
@@ -385,7 +377,7 @@
     #cmp th:nth-child(6){width:15%}
     #cmp th:nth-child(7){width:15%}
 
-    /* ===== 有繳費日期（6 欄）時：重新分配欄寬，避免實繳總額突出 ===== */
+    /* ===== 有繳費日期（6 欄）時 ===== */
     .tbl.hd6 th:nth-child(1){width:12%}
     .tbl.hd6 th:nth-child(2){width:17%}
     .tbl.hd6 th:nth-child(3){width:15%}
@@ -399,7 +391,7 @@
     .tbl td.ded{vertical-align:middle}
     .tbl td.ded .it{display:flex;align-items:center;justify-content:center}
 
-    /* ===== 貨幣選擇（國旗＋名稱＋縮寫＋符號） ===== */
+    /* ===== 貨幣選擇 ===== */
     #cur{width:auto;min-width:250px;max-width:100%;font-weight:600}
 
     /* ===================== 響應式優化 ===================== */
@@ -412,14 +404,11 @@
     .chips::-webkit-scrollbar{display:none}
     footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 
-    /* ---------- 平板及手機：表格改為可橫向滑動，並固定最小闊度 ---------- */
     @media(max-width:900px){
       .tbl:not(#cmp){min-width:640px!important}
       .tbl.hd6{min-width:780px!important}
       #cmp{min-width:760px!important}
       .bdt{min-width:0!important}
-
-      /* 第一欄（年份／方案名）橫向滑動時固定在左邊 */
       .scroll .tbl th:first-child,
       .scroll .tbl td:first-child{position:sticky;left:0;z-index:2}
       .scroll .tbl tbody td:first-child{background:#fff}
@@ -429,33 +418,25 @@
       .scroll .tbl tbody tr:not(.tot):hover td:first-child{box-shadow:2px 0 4px rgba(20,26,46,.06)}
     }
 
-    /* ---------- 手機 ---------- */
     @media(max-width:600px){
-      /* 頁首：語言切換不再蓋住標題 */
       header{padding:16px 16px 84px}
       header::before{right:-260px;top:-340px}
       .lang{position:static;width:max-content;margin:0 0 14px auto}
       header h1{font-size:28px}
       .metas{flex-direction:column;gap:0;font-size:11.5px;line-height:1.7}
       main{padding:0 10px 16px;margin-top:-56px}
-
-      /* 卡片 */
       section{padding:16px 14px;border-radius:16px;margin-bottom:16px}
       .step{margin:22px -14px 14px;padding:10px 14px}
       .chead{gap:8px}
       .chead h2{flex:1 1 100%}
       .chead .pname{flex:1 1 0;min-width:0}
       .chead .btn{padding:7px 10px}
-
-      /* 頂部：貨幣及新增按鈕佔滿一行 */
       #cur{width:100%;min-width:0}
       .bar{gap:8px}
       .bar>label{flex:1 1 100%;margin-bottom:-4px}
       .btn.add{width:100%;justify-content:center}
       .guide{gap:8px 10px;font-size:12.5px}
       .guide span+span::before{display:none}
-
-      /* 表單：單欄，字體 16px 避免 iPhone 自動放大 */
       .grid{grid-template-columns:1fr;gap:12px}
       input[type=text],input[type=date],select,textarea{font-size:16px;padding:11px 12px}
       input[type=date]{min-height:46px}
@@ -463,27 +444,19 @@
       input.pname{font-size:18px}
       .btn{min-height:40px}
       .btn.sm{min-height:36px}
-
-      /* 優惠選項 */
       .offer{padding:12px;gap:8px 10px}
       .offer .ot,.offer .oc,.offer .ckl{flex:1 1 100%;max-width:none}
       .offer>.btag{margin-left:28px}
       .offer.sub{margin-left:0}
       .in.two input.pc2{flex:0 0 72px}
       .offer input[type=checkbox]{width:22px;height:22px}
-
-      /* KPI 卡片：兩欄，金額可換行 */
       .cards{grid-template-columns:1fr 1fr;gap:8px}
       .card{padding:12px;min-height:0}
       .card b{font-size:16px;white-space:normal!important;overflow-wrap:anywhere!important}
       .card em{font-size:11px}
       .card.hi::after{width:70px;height:70px;right:-26px;top:-26px;border-width:12px}
-
-      /* 提示 */
       .notes div{flex-direction:column;gap:4px;align-items:flex-start}
       .nt{min-width:0}
-
-      /* 優惠明細表：三欄自動縮窄，標籤可換行 */
       .bd-h,.th-bar{flex-wrap:wrap}
       .bdt th{font-size:13px;padding:10px 6px;letter-spacing:.02em}
       .bdt th:first-child,.bdt td:first-child{padding-left:12px}
@@ -495,22 +468,17 @@
       .bdt td.bamt{width:30%;font-size:14px}
       .bdt tbody tr.btot td.bamt{font-size:16px}
       .bdt td.bt .btag{white-space:normal!important;min-width:0;font-size:12px;padding:3px 8px;line-height:1.4}
-
-      /* 主表格 */
       .tbl th,.tbl td{padding:9px 8px;font-size:13px}
       .tbl th{font-size:13px}
       .tbl td.pay{font-size:14px}
       .tbl tbody td{height:auto}
       #cmp th,#cmp td{padding:9px 6px}
-
-      /* 優惠摘要 */
       .sumtxt{font-size:13.5px;line-height:1.8}
       .sumbox{padding:12px}
       textarea{height:200px}
       details>summary{font-size:15px}
     }
 
-    /* ---------- 小手機（≤380px） ---------- */
     @media(max-width:380px){
       header h1{font-size:25px}
       .cards{grid-template-columns:1fr}
@@ -519,12 +487,10 @@
       .bdt td.bname{font-size:12.5px}
     }
 
-    /* ---------- 橫向手機 ---------- */
     @media(max-height:480px) and (orientation:landscape){
       .nav{position:static}
     }
 
-    /* ---------- 觸控裝置：取消 hover 位移 ---------- */
     @media(hover:none){
       .btn:hover{transform:none;filter:none}
     }
@@ -599,7 +565,6 @@
   <script>
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  // 轉義並把換行符號變成 <br>（優惠項目內的每一行各自獨立換行）
   const nl = s => esc(s).replace(/\n/g, '<br>');
   const num = s => { const v = parseFloat(String(s == null ? '' : s).replace(/[,\s$]/g, '')); return isNaN(v) ? 0 : v; };
   const f0 = v => Math.round(v).toLocaleString('en-US');
@@ -616,8 +581,6 @@
   }
 
   // ---------- 繁簡轉換 ----------
-  // 主要用 OpenCC（香港繁體 → 簡體，按詞組轉換，較準確）；若 OpenCC 未能載入，改用內置字表。
-  // 先套用「專用詞」（本工具和保險、軟件用語在內地的慣用說法），其餘交給 OpenCC。
   let lang = 'tc';
   try { lang = localStorage.getItem('poc_lang') === 'sc' ? 'sc' : 'tc'; } catch (e) {}
   const PHRASES = [
@@ -648,7 +611,6 @@
     cvCache.set(s, t);
     return t;
   }
-  // 轉換一段 HTML 內的文字（不動標籤）
   function cvHtml(html) {
     if (lang !== 'sc') return html;
     const d = document.createElement('div');
@@ -658,7 +620,6 @@
     while ((n = w.nextNode())) n.nodeValue = cv(n.nodeValue);
     return d.innerHTML;
   }
-  // 畫面文字轉換：保留原文（__o），可隨時切換回繁體；程式動態改文字時會自動當作新原文
   const SKIP = '[data-keep],script,style,textarea';
   function cvNode(n) {
     const p = n.parentElement;
@@ -705,11 +666,10 @@
       else if (m.type === 'attributes') cvAttr(m.target);
     });
   }).observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['placeholder'] });
-  // 提示訊息也轉換
   const _alert = window.alert.bind(window);
   window.alert = m => _alert(cv(m));
 
-  // ---------- 貨幣資料（k = 金額前綴，也是規則檔內的貨幣代號；fx = 內部參考匯率：1 美元兌多少該貨幣，只用作計算分級門檻，畫面不顯示） ----------
+  // ---------- 貨幣資料 ----------
   const CURS = [
     { k: 'HK$',  code: 'HKD', flag: '🇭🇰', sym: 'HK$',  name: '港元',     fx: 7.5 },
     { k: 'RMB',  code: 'RMB', flag: '🇨🇳', sym: '¥',    name: '人民幣',   fx: 7.2 },
@@ -724,9 +684,7 @@
   const CUR_META = {}, CUR_NAME = {}, DEF_FX = {};
   CURS.forEach(c => { CUR_META[c.k] = c; CUR_NAME[c.k] = c.name; DEF_FX[c.k] = c.fx; });
   const curLabel = k => { const m = CUR_META[k]; return m ? m.name + '（' + m.code + '）' : k; };
-  // 匯率：先用規則檔 fx，沒有就用上面的參考匯率
   const fxOf = k => { const v = (R.fx || {})[k]; return v > 0 ? v : (DEF_FX[k] || 1); };
-  // 上限類設定（如徵費上限）：沒有該貨幣的數字時，按美元上限乘匯率推算
   const capOf = m => { m = m || {}; if (m[cur] != null) return m[cur]; return m['US$'] != null ? m['US$'] * fxOf(cur) : 0; };
 
   const NUMS = '一二三四五六七八九十';
@@ -734,7 +692,6 @@
   const CH = ['方案', '產品', '保費金額', '總原保費', '總優惠', '實繳總額', '總優惠百分比'];
   const DISCLAIMER = '本文件只供參考，優惠以保險公司最新公佈的條款及細則和最終批核為準。';
 
-  // 統一行高：把同一張表內所有行的高度設為最高那一行的高度
   function eqRows(root) {
     if (!root) return;
     root.querySelectorAll('table.tbl tbody, table.bdt tbody, table.pp-t tbody').forEach(tb => {
@@ -884,7 +841,6 @@
 
   // ---------- 電子保費現金券 ----------
   const hasCoupon = () => !!(R.coupon && Array.isArray(R.coupon.types) && R.coupon.types.length);
-  // 現金券規則內有目前貨幣的面值和門檻時，才能自動計算
   const couponOK = () => hasCoupon() && R.coupon.types.some(t => ((t.value || {})[cur]) > 0 && ((t.per || {})[cur]) > 0);
   function couponMax(p, ap) {
     const cp = R.coupon, pid = getProd(p).id, cap = (cp.cap || {})[cur] || Infinity;
@@ -1307,7 +1263,7 @@
     $('rulesTxt').value = JSON.stringify(R, null, 1);
   }
 
-  // ---------- 複製（內容會按目前語言轉換）----------
+  // ---------- 複製 ----------
   function done(b, pr, old) {
     pr.then(() => { b.textContent = '已複製 ✓'; setTimeout(() => { b.textContent = old; }, 1500); })
       .catch(() => alert('未能自動複製，請長按內容手動選取。'));
@@ -1503,7 +1459,7 @@
     ev.target.value = '';
   });
 
-  // ---------- 匯出 Excel（ExcelJS，含格式；文字按目前語言轉換；不含製表日期和優惠摘要）----------
+  // ---------- 匯出 Excel ----------
   const XC = { navy: 'FF0F172A', navy2: 'FF1E293B', soft: 'FFFEF3C7', light: 'FFF8FAFC', line: 'FFCBD5E1', pay: 'FFFFF7ED', payTxt: 'FF9A3412', red: 'FFDC2626', mut: 'FF64748B', white: 'FFFFFFFF', gold: 'FFF59E0B' };
   const xFont = () => lang === 'sc' ? 'Microsoft YaHei' : 'Microsoft JhengHei';
   function xBorder() { const s = { style: 'thin', color: { argb: XC.line } }; return { top: s, left: s, bottom: s, right: s }; }
@@ -1696,19 +1652,16 @@
     b.innerHTML = old;
   });
 
-  // ---------- 匯出 PDF（向量；文字按目前語言轉換；不含優惠摘要）----------
+  // ---------- 匯出 PDF（直接生成，沒有瀏覽器加上的網址／日期／頁碼）----------
   const pSec = t => '<div class="pp-sec">' + esc(t) + '</div>';
 
   function pPlanBlocks(p, c) {
     const B = [];
-    const cards = [['總優惠金額', cur + f0(c.totDed), 1], ['總優惠百分比', c.pctTxt, 1], [c.lifelong ? '首5年實繳總額' : '實繳總額', cur + f2(c.totNet)]];
-    if (c.pre) cards.push(['投保時一次性支付（已扣減現金券）', cur + f0(c.upfrontNet)]);
-    B.push('<div class="pp-cards">' + cards.map(q => '<div class="' + (q[2] ? 'hi' : '') + '"><small>' + q[0] + '</small><b>' + esc(q[1]) + '</b></div>').join('') + '</div>');
-
-    const info = [['產品', c.prod.name, 1], ['保費繳付期', c.t.term], ['保單貨幣', curLabel(cur) + '（' + (CUR_META[cur] ? CUR_META[cur].sym : cur) + '）']];
+    // 已刪除頂部三張數字卡片；保單資料內的金額不再顯示貨幣符號
+    const info = [['產品', c.prod.name, 1], ['保費繳付期', c.t.term], ['保單貨幣', curLabel(cur)]];
     if (p.sd && addYears(p.sd, 0)) info.push(['保單生效日期', effTxt(p)]);
-    info.push(['保費金額', cur + f2(c.P)], ['每年保費徵費', cur + f2(c.levy)], ['繳費安排', xPay(c)]);
-    if (c.pre) info.push(['預繳保證年利率', c.pre.rate + '%']);
+    info.push(['保費金額', f2(c.P)], ['每年保費徵費', f2(c.levy)], ['繳費安排', xPay(c)]);
+    if (c.pre) info.push(['預繳保證年利率', c.pre.rate + '%'], ['投保時一次性支付', f0(c.upfrontNet) + '（已扣減現金券）']);
     const per = c.warns.concat(c.period ? [c.period] : []).join('；');
     if (per) info.push(['推廣期', per, 1]);
     let col = 0;
@@ -1773,9 +1726,9 @@
     return B;
   }
 
-  // 先轉換語言再量度，確保簡體版本的實際高度也完整放進一頁
+  // 先轉換語言再量度；內容太長會自動縮小，確保一頁放得下
   function pFit(blocks, ls) {
-    const W = ls ? 1031 : 702, CAP = ls ? 612 : 942;
+    const W = ls ? 1031 : 702, CAP = ls ? 600 : 930;
     const m = document.createElement('div');
     m.className = 'pm' + (ls ? ' ls' : '');
     $('pdfWrap').appendChild(m);
@@ -1789,11 +1742,13 @@
     return '<div style="height:' + Math.ceil(h * s) + 'px;overflow:hidden"><div style="width:' + (W / s) + 'px;transform:scale(' + s + ');transform-origin:0 0">' + html + '</div></div>';
   }
 
+  // 頁首：右上角不再顯示保單貨幣；有生效日期才顯示
   const pPage = p => cvHtml('<div class="pp' + (p.ls ? ' ls' : '') + '"><div class="pp-head"><div class="pp-hl"><div class="pp-eye">保費優惠方案 · PREMIUM OFFER</div><div class="pp-title">' + esc(p.title) + '</div>' +
-    (p.sub ? '<div class="pp-subt">' + esc(p.sub) + '</div>' : '') + '</div><div class="pp-date"><small>保單貨幣</small><b>' + esc(curLabel(cur) + '（' + (CUR_META[cur] ? CUR_META[cur].sym : cur) + '）') + '</b>' +
-    (p.eff ? '<small>保單生效日期</small><b>' + esc(p.eff) + '</b>' : '') + '</div></div>' +
+    (p.sub ? '<div class="pp-subt">' + esc(p.sub) + '</div>' : '') + '</div>' +
+    (p.eff ? '<div class="pp-date"><small>保單生效日期</small><b>' + esc(p.eff) + '</b></div>' : '') + '</div>' +
     '<div class="pp-gold"></div><div class="pp-body">' + p.body + '</div><div class="pp-foot"><span>＊' + DISCLAIMER + '<br>優惠規則：' + esc(verTxt()) + '</span></div></div>');
 
+  // 後備：程式庫未能載入時，改用瀏覽器列印
   function printPdf(html, title) {
     const wrap = $('pdfWrap'), old = document.title, ua = navigator.userAgent;
     wrap.className = (/iP(hone|ad|od)/.test(ua) || (/Safari/.test(ua) && !/Chrome|Chromium|Android/.test(ua))) ? 'fit' : '';
@@ -1804,20 +1759,60 @@
     setTimeout(() => window.print(), 150);
   }
 
+  // 直接生成 PDF：沒有網址、日期、頁碼，也不會多出空白頁
+  async function makePdf(html, title) {
+    const wrap = $('pdfWrap');
+    wrap.className = '';
+    wrap.innerHTML = html;
+    const pages = wrap.querySelectorAll('.pp');
+    const { jsPDF } = window.jspdf;
+    let doc = null;
+    try {
+      for (let k = 0; k < pages.length; k++) {
+        const ls = pages[k].classList.contains('ls');
+        const canvas = await html2canvas(pages[k], {
+          scale: 3, backgroundColor: '#ffffff', logging: false, useCORS: true,
+          scrollX: 0, scrollY: 0, windowWidth: 1400,
+          onclone: d => {
+            const w = d.getElementById('pdfWrap');
+            if (!w) return;
+            w.style.left = '0';
+            w.querySelectorAll('.pp').forEach((x, j) => { if (j !== k) x.style.display = 'none'; });
+          }
+        });
+        const o = ls ? 'l' : 'p', W = ls ? 297 : 210, H = ls ? 210 : 297;
+        if (!doc) doc = new jsPDF({ orientation: o, unit: 'mm', format: 'a4', compress: true });
+        else doc.addPage('a4', o);
+        doc.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, W, H, undefined, 'FAST');
+      }
+    } finally { wrap.innerHTML = ''; }
+    const url = URL.createObjectURL(doc.output('blob'));
+    const a = document.createElement('a');
+    a.href = url; a.download = cv(title) + '.pdf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
   $('pdf').addEventListener('click', async () => {
     if (!plans.length) { alert('請先新增方案。'); return; }
     if (!plans.some(p => num(p.prem) > 0)) { alert('請先輸入保費金額。'); return; }
+    const b = $('pdf'), old = b.innerHTML;
     try {
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const P = [];
-      if (plans.length > 1) pCmpBlocks().forEach(b => P.push({ ls: true, title: '保費優惠方案對比', sub: '共 ' + plans.length + ' 個方案', body: pFit([b], true) }));
+      if (plans.length > 1) pCmpBlocks().forEach(x => P.push({ ls: true, title: '保費優惠方案對比', sub: '共 ' + plans.length + ' 個方案', body: pFit([x], true) }));
       plans.forEach((p, i) => {
         const c = calc(p);
         P.push({ title: p.name || '方案' + (i + 1), sub: c.prod.name + '（' + c.t.term + '）', eff: (p.sd && addYears(p.sd, 0)) ? effTxt(p) : '', body: pFit(pPlanBlocks(p, c), false) });
       });
       const fn = (plans.length === 1 ? '保費優惠方案_' + (plans[0].name || '方案1') : '保費優惠方案（' + plans.length + ' 個方案）').replace(/[\\/:*?"<>|]/g, '_');
-      printPdf(P.map(pPage).join(''), fn);
+      const html = P.map(pPage).join('');
+      if (window.html2canvas && window.jspdf) {
+        b.disabled = true; b.textContent = cv('生成中…');
+        await makePdf(html, fn);
+      } else printPdf(html, fn);
     } catch (e) { alert('匯出失敗：' + e.message); }
+    b.disabled = false; b.innerHTML = old;
   });
 
   // ---------- 啟動 ----------
